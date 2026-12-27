@@ -22,13 +22,13 @@ input,select{border:1px solid var(--line);background:var(--card);padding:8px 12p
 .note{color:var(--mut);font-size:14px}svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 header{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;padding:8px max(16px,calc((100vw - 1240px)/2),4vw);display:flex;gap:4px 18px;align-items:center}
 header b{font-size:19px;font-weight:800;margin-right:auto;line-height:1.15}header a{text-decoration:none;padding:10px 0;white-space:nowrap}
-header button{background:#fff;color:var(--deep);white-space:nowrap}
+header button,.top button{flex:none}#openCart i{font-style:normal}header button{background:#fff;color:var(--deep);white-space:nowrap}
 .hero{background:var(--red);color:#fff;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px;align-items:center;padding-block:clamp(28px,4vw,56px) 0;overflow:hidden}
 .hero p{margin:16px 0 24px;font-size:17px;max-width:46ch}.hero>div{padding-bottom:clamp(28px,4vw,56px)}.hero .row a+a{color:#fff;align-self:center;padding:10px}
 .hero>div{position:relative;z-index:1}.hero>svg{overflow:visible;width:112%;display:block;align-self:end}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.tools{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin:20px 0 12px}
-.cats button[aria-pressed=true]{background:var(--red);color:#fff}
+.tools{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;margin:20px 0 12px}
+.sub{margin-top:10px}.sub button{font-size:15px;padding:8px 12px}#openMenu{display:inline-flex;gap:8px;align-items:center;background:none;color:#fff;border:1px solid #ffffff80}#menu{width:min(760px,calc(100vw - 24px))}#mn,.go{padding:0 16px}.go{display:none;flex-wrap:wrap;gap:4px 20px;padding-top:12px}.go a{padding:10px 0}#mn{padding-bottom:20px}#mn h3{font-size:18px;margin:18px 0 8px}#mn .row button{padding:9px 12px;font-size:15px}#mn span{color:var(--mut);font-weight:400}.off{display:inline-block;font-size:14px;color:var(--mut)}.ask{font-size:18px}.cats button[aria-pressed=true]{background:var(--red);color:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:20px}
 .p{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
 .p .im{padding:0;border-radius:0;background:var(--pic);position:relative;display:block;width:100%}.im .pic{width:100%;display:block;aspect-ratio:4/3;object-fit:contain}.p .im.w,#stage.w{background:#fff}.p del{font-size:14px;color:var(--mut);font-weight:400}
@@ -60,7 +60,7 @@ dialog{border:0;border-radius:14px;background:var(--bg);color:var(--ink);padding
 #log{height:min(320px,46dvh);overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px;font-size:15px}#log>p{background:var(--pic);border-radius:12px;padding:8px 12px;max-width:88%;align-self:start;white-space:pre-line}#log>.me{background:var(--red);color:#fff;align-self:end}#log button{text-align:left;font-size:14px}
 #ask{display:flex;gap:8px;padding:10px}.quick{padding:0 10px}.quick button{font-size:14px;padding:6px 10px}
 #toast{position:fixed;left:16px;bottom:16px;z-index:9;background:#210a0c;color:#fff;border:1px solid #fff6;padding:12px 16px;border-radius:8px;max-width:calc(100vw - 110px)}#toast:empty{display:none}
-@media(max-width:800px){header a{display:none}.hero,.det,.br,.kit{grid-template-columns:minmax(0,1fr)}.hero>div{padding-bottom:0}.tools{grid-template-columns:1fr 1fr}.tools :first-child{grid-column:1/-1}}
+@media(max-width:800px){header a{display:none}header{gap:4px 10px;padding-inline:12px}header button{padding:10px;font-size:15px}#openCart i{display:none}.cats{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:0 16px 4px;scrollbar-width:none}.cats button{flex:none}.go{display:flex}#brand img{height:30px!important}.hero,.det,.br,.kit{grid-template-columns:minmax(0,1fr)}.hero>div{padding-bottom:0}.tools{grid-template-columns:1fr 1fr}.tools :first-child{grid-column:1/-1}}
 @media(max-width:560px){.kr{grid-template-columns:1fr 76px}.kr label{grid-column:1/-1}.grid{grid-template-columns:minmax(0,1fr)}th.name{min-width:88px;width:88px;padding-inline:10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
@@ -69,7 +69,7 @@ dialog{border:0;border-radius:14px;background:var(--bg);color:var(--ink);padding
 <linearGradient id="met" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f7f3f3"/><stop offset="1" stop-color="#bfb3b4"/></linearGradient>
 <linearGradient id="blk" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#4a3436"/><stop offset="1" stop-color="#1c0d0f"/></linearGradient></defs></svg>
 
-<header><b id="brand"></b><a href="#san-pham">Sản phẩm</a><a href="#cau-hinh">Tự cấu hình</a><a href="#so-sanh">So sánh giá (<span id="nc">0</span>)</a><a href="#tin-tuc">Tin tức</a><a href="#lien-he">Liên hệ</a><button id="openCart">Giỏ hàng (<span id="nq">0</span>)</button></header>
+<header><button id="openMenu" aria-haspopup="dialog"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Danh mục</button><b id="brand"></b><a href="#san-pham">Sản phẩm</a><a href="#cau-hinh">Tự cấu hình</a><a href="#so-sanh">So sánh giá (<span id="nc">0</span>)</a><a href="#tin-tuc">Tin tức</a><a href="#lien-he">Liên hệ</a><button id="openCart">Giỏ<i> hàng</i> (<span id="nq">0</span>)</button></header>
 
 <section class="band hero"><div><h1>Thiết bị tin học và công nghệ thông tin</h1>
 <p>Camera, đầu ghi, wifi, switch, laptop, máy bộ, màn hình và máy in. Tự ghép trọn bộ, đặt giá cạnh nhau rồi mới quyết định mua.</p>
@@ -82,8 +82,8 @@ dialog{border:0;border-radius:14px;background:var(--bg);color:var(--ink);padding
 <path d="M506 350V268M592 350V268" stroke="#fff" stroke-width="9" stroke-linecap="round"/><rect x="486" y="344" width="128" height="36" rx="10" fill="url(#met)"/><circle cx="506" cy="362" r="4" fill="#d0111b"/><circle cx="522" cy="362" r="4" fill="#d0111b"/></svg></section>
 
 <main><section class="band" id="san-pham"><h2>Sản phẩm</h2>
-<div class="tools"><input id="q" type="search" placeholder="Tìm laptop, camera, wifi…" aria-label="Tìm sản phẩm"><select id="max" aria-label="Khoảng giá"><option value="0">Mọi mức giá</option><option value="1e6">Dưới 1 triệu</option><option value="3e6">Dưới 3 triệu</option><option value="5e6">Dưới 5 triệu</option><option value="15e6">Dưới 15 triệu</option></select><select id="sort" aria-label="Sắp xếp"><option value="">Thứ tự gợi ý</option><option value="1">Giá thấp trước</option><option value="-1">Giá cao trước</option></select></div>
-<div class="row cats" id="cats"></div><p class="note" style="margin-top:12px">Giá cập nhật ngày 27/12/2026. Gọi hotline để xác nhận giá và tình trạng hàng. Một số sản phẩm đang dùng hình minh họa.</p><div class="grid" id="grid"></div></section>
+<div class="tools"><input id="q" type="search" placeholder="Tìm tên, hãng hoặc mã sản phẩm" aria-label="Tìm sản phẩm"><select id="brd" aria-label="Hãng"><option value="">Mọi hãng</option></select><select id="max" aria-label="Khoảng giá"><option value="0">Mọi mức giá</option><option value="1e6">Dưới 1 triệu</option><option value="3e6">Dưới 3 triệu</option><option value="5e6">Dưới 5 triệu</option><option value="15e6">Dưới 15 triệu</option><option value="-1">Liên hệ báo giá</option></select><select id="sort" aria-label="Sắp xếp"><option value="">Thứ tự gợi ý</option><option value="1">Giá thấp trước</option><option value="-1">Giá cao trước</option></select></div>
+<div class="row cats" id="cats"></div><div class="row cats sub" id="subs"></div><p class="note" style="margin-top:12px">Giá cập nhật ngày 27/12/2026. Gọi hotline để xác nhận giá và tình trạng hàng. Một số sản phẩm đang dùng hình minh họa.</p><p id="cnt" role="status" style="margin-top:12px;font-weight:600"></p><div class="grid" id="grid"></div><div id="more" style="text-align:center;margin-top:24px"></div></section>
 <section class="band" id="cau-hinh" style="border-top:1px solid var(--line)"><h2>Tự cấu hình trọn bộ</h2><p style="margin-top:8px">Chọn từng thiết bị và số lượng, tổng tiền tính ngay.</p><div class="kit"><div id="kit"></div><div class="sum" id="sum"></div></div></section>
 <section class="band cmp" id="so-sanh"><h2>So sánh giá</h2><p style="margin-top:8px">Chọn tối đa 4 sản phẩm để xem giá và thông số cạnh nhau.</p><div id="cmp"></div></section>
 <section class="band" id="tin-tuc"><h2>Tin tức và tư vấn</h2><div class="news">
@@ -96,6 +96,7 @@ dialog{border:0;border-radius:14px;background:var(--bg);color:var(--ink);padding
 
 <dialog id="det" aria-labelledby="dn"><div class="top"><h2 id="dn" style="font-size:22px"></h2><button data-close>Đóng</button></div><div class="det"><div><div id="stage"></div><div class="row zoom"><button id="zo" aria-label="Thu nhỏ">−</button><output id="zv">100%</output><button id="zi" aria-label="Phóng to">+</button><button id="zr">Vừa khung</button></div><p class="note" style="margin-top:8px">Kéo để di chuyển ảnh, cuộn chuột hoặc chụm hai ngón để phóng to.</p></div><div id="info"></div></div></dialog>
 <dialog id="price" aria-labelledby="pt"><div class="top"><h2 id="pt" style="font-size:22px">Bảng giá lắp đặt, bảo trì</h2><button data-close>Đóng</button></div><div id="ptb"></div></dialog>
+<dialog id="menu" aria-labelledby="mt"><div class="top"><h2 id="mt" style="font-size:22px">Danh mục sản phẩm</h2><button data-close>Đóng</button></div><nav class="go"><a href="#cau-hinh">Tự cấu hình</a><a href="#so-sanh">So sánh giá</a><a href="#tin-tuc">Tin tức</a><a href="#lien-he">Liên hệ</a></nav><div id="mn"></div></dialog>
 <dialog id="cart" aria-labelledby="ct"><div class="top"><h2 id="ct" style="font-size:22px">Giỏ hàng</h2><button data-close>Đóng</button></div><div id="lines"></div><form id="order"><label for="cn">Họ tên</label><input id="cn" required autocomplete="name"><label for="cp">Số điện thoại</label><input id="cp" type="tel" required autocomplete="tel" pattern="[0-9 +.]{9,16}"><label for="ca">Địa chỉ giao hàng</label><input id="ca" autocomplete="street-address"><button class="main">Đặt hàng qua Zalo</button><p class="note">Trang soạn sẵn nội dung đơn để anh/chị gửi vào Zalo của Vũ Hoàng Telecom.</p></form>
 <div id="sent" hidden style="padding:0 18px 18px"><h3>Còn một bước: gửi đơn vào Zalo</h3><p id="cpm" style="margin:6px 0 10px"></p><pre id="otx" style="white-space:pre-wrap;overflow-wrap:anywhere;background:var(--pic);border-radius:10px;padding:12px;font:15px/1.5 inherit;font-family:inherit;margin:0 0 12px"></pre><div class="row"><button id="cpy">Sao chép đơn</button><a class="sun" id="oz" target="_blank" rel="noopener">Mở Zalo để gửi</a><button class="line" id="back">Sửa đơn</button></div></div></dialog>
 
@@ -123,14 +124,18 @@ const SVC=[['Bảng giá lắp đặt, bảo trì','bang-gia-dich-vu-vu-hoang-se
 const PRICE=[['Lắp đặt cơ bản',[['Camera các loại','250.000 ₫/thiết bị','Lắp thiết bị, nguồn, bấm đầu dây, căn chỉnh góc'],['Đầu ghi hình các loại','300.000 ₫/thiết bị','Lắp thiết bị, ổ cứng, kết nối cơ bản'],['Wifi, router, thiết bị mạng','200.000 ₫/thiết bị','Lắp thiết bị, bấm dây, kết nối cơ bản'],['Khóa cửa, chuông cửa, máy chấm công','300.000 ₫/thiết bị','Lắp thiết bị, kiểm tra hoạt động'],['Tổng đài điện thoại','300.000 ₫/thiết bị',''],['Điện thoại IP, analog','100.000 ₫/thiết bị',''],['Đầu báo chống trộm','100.000 ₫/đầu báo','Beam hàng rào tính là 2 đầu báo'],['Tủ trung tâm báo động','300.000 ₫/tủ',''],['Đi dây cáp, ống, nẹp','5.000 ₫/mét',''],['Cắt, đục, trám','200.000 ₫/mét','']]],['Sửa chữa tại chỗ',[['Sửa chữa cơ bản 1','200.000 ₫/lần','Trong 20 km. Kiểm tra tình trạng, kết nối điện cơ bản'],['Sửa chữa cơ bản 2','300.000 ₫/lần','Trong 20 km. Cài đặt thiết bị, làm lâu (1 buổi) hoặc phải mang về kiểm tra']]]];
 // Gợi ý mua kèm theo nhóm hàng
 const MORE={Camera:['151825','181737','184990'],'Đầu ghi':['181512','184990','184999'],'Wifi và router':['188939','184990'],Switch:['175015','184990'],'Màn hình':['t4','184990'],'Bộ lưu điện':['181737','151825'],'Khóa cửa':['181512','181737'],'Máy chấm công':['188448','181737'],Laptop:['163117','t7'],'Máy bộ':['163117','184990','t7'],'Máy in':['t0','181737']};
+// Danh mục: [nhóm, [mục con]]
+const MENU=[["Camera, đầu ghi",["Camera","Đầu ghi","Phụ kiện camera"]],["Thiết bị mạng",["Wifi và router","Switch","USB Wifi, card mạng","Thiết bị mạng khác"]],["Máy tính, lưu trữ",["Laptop","Máy bộ","Máy in","Màn hình","Bộ lưu điện","Ổ cứng, thẻ nhớ","Cáp HDMI, cáp kết nối"]],["Kiểm soát cửa",["Máy chấm công","Khóa cửa","Kiểm soát ra vào","Cổng từ an ninh"]],["Chuông cửa, văn phòng",["Chuông cửa màn hình","Webcam","Màn hình tương tác","Màn hình quảng cáo"]],["Báo trộm, báo cháy",["Báo cháy","Báo trộm"]],["Tổng đài, bộ đàm, cáp",["Bộ đàm","Tổng đài, điện thoại","Dây cáp","Thiết bị quang","Truyền hình cáp"]],["Nhà thông minh",["Đèn năng lượng mặt trời","Công tắc, ổ cắm","Cảm biến","Đèn thông minh","Robot, lọc không khí","Điều khiển thông minh"]],["Hội nghị truyền hình",["Thiết bị hội nghị"]],["Âm thanh, tivi, gia dụng",["Tivi","Loa","Gia dụng"]],["Dịch vụ trọn gói",["Lắp đặt trọn bộ"]],["Y tế, sức khỏe",["Thiết bị y tế"]],["Thanh lý",["Hàng thanh lý, khác"]]];
+const FRAME=window!==window.top,SITE='https://vuhoangtelecom-123.github.io/vuhoang-website/';
 const P=window.PRODUCTS||[],esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-P.forEach(p=>{p.n=esc(p.n);for(const k in p.s)p.s[k]=esc(p.s[k])});
+P.forEach(p=>{p.n=esc(p.n);for(const k in p.s)p.s[k]=esc(p.s[k])});const ix=new Map(P.map(p=>[p.id,p]));
 const TEL=t=>`tel:${t.replace(/[^0-9]/g,'')}`;
 
-const $=i=>document.getElementById(i),vnd=n=>Math.round(n).toLocaleString('vi-VN')+' ₫',by=id=>P.find(p=>p.id===id);
+const $=i=>document.getElementById(i),vnd=n=>Math.round(n).toLocaleString('vi-VN')+' ₫',by=id=>ix.get(id),gia=n=>n?vnd(n):'Liên hệ báo giá';
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
-let cat='Tất cả',cmp=load('vh-cmp',['164522','163117','184997']).filter(by),cart=load('vh-cart',[]).filter(x=>by(x.id)),kit=load('vh-kit',{Camera:['181512',4],'Đầu ghi':['151825',1],'Wifi và router':['181737',1],'Bộ lưu điện':['184990',1]}),inst=load('vh-inst',false),cur=null,tt;
+const cmp0=load('vh-cmp',['164522','163117','184997']),cart0=load('vh-cart',[]);let wc=cmp0.filter(i=>!by(i)),wk=cart0.filter(x=>!by(x.id)),shown=24,brd='';
+let cat='Tất cả',cmp=cmp0.filter(by),cart=cart0.filter(x=>by(x.id)),kit=load('vh-kit',{Camera:['181512',4],'Đầu ghi':['151825',1],'Wifi và router':['181737',1],'Bộ lưu điện':['184990',1]}),inst=load('vh-inst',false),cur=null,tt;
 const fee=a=>{const f=a.reduce((s,[p,q])=>s+(FEE[p.c]||0)*q,0);return f?Math.max(f,FEEMIN):0},lines=()=>cart.map(x=>[by(x.id),x.q]);
 const cost=p=>p.v;
 const toast=t=>{$('toast').textContent=t;clearTimeout(tt);tt=setTimeout(()=>$('toast').textContent='',3500)};
@@ -146,40 +151,50 @@ sw:'<path d="M62 118h276l22 26H40z" fill="#6b4f52"/><rect x="40" y="144" width="
 cam:'<path d="M286 70h22v130h-22z" fill="#a89a9b"/><path d="M230 138l62 24v14l-72-24z" fill="#8d7e7f"/><path d="M96 84l170-14 12 62-164 34z" fill="url(#met)"/><path d="M80 78l196-18 4 14-196 20z" fill="#fff"/><ellipse cx="106" cy="126" rx="27" ry="41" fill="#1c0d0f"/><ellipse cx="102" cy="126" rx="15" ry="22" fill="url(#scr)"/><circle cx="98" cy="118" r="5" fill="#fff"/>',
 pri:'<path d="M132 46h136v66H132z" fill="#fff"/><path d="M146 62h90v5h-90zM146 76h108v5H146z" fill="#d9c8c9"/><rect x="82" y="102" width="236" height="106" rx="10" fill="url(#met)"/><path d="M82 146h236v20H82z" fill="#2a1517"/><path d="M122 156h156l14 66H108z" fill="#fff"/><path d="M136 184h100v5H136zM132 200h130v5H132z" fill="#d0111b"/><circle cx="296" cy="124" r="7" fill="#d0111b"/>',
 srv:'<path d="M66 112h268l26 28H40z" fill="#6b4f52"/><rect x="40" y="140" width="320" height="68" rx="3" fill="url(#blk)"/>'+[0,1,2,3].map(i=>bays(54+i*66,150,60,1,56)).join('')+'<circle cx="336" cy="164" r="7" fill="#ff5a4e"/><path d="M326 184h20v8h-20z" fill="#a89a9b"/>'};
-const pic=p=>p.img?`<img class="pic" src="${p.img}" alt="${p.n}" loading="lazy" draggable="false">`:`<svg class="pic" viewBox="0 0 400 290" role="img" aria-label="${p.n}"><ellipse cx="200" cy="240" rx="160" ry="13" fill="#8f0810" opacity=".22"/>${ART[p.k]}</svg>`;
+const pic=(p,b)=>p.img?`<img class="pic" src="${b&&p.big||p.img}" alt="${p.n}" loading="lazy" draggable="false" data-id="${p.id}"${b&&p.big&&p.big!==p.img?` style="background:url('${p.img}') center/contain no-repeat"`:''}${p.big&&!b?' data-th="1"':''}>`:`<svg class="pic" viewBox="0 0 400 290" role="img" aria-label="${p.n}"><ellipse cx="200" cy="240" rx="160" ry="13" fill="#8f0810" opacity=".22"/>${ART[p.k]}</svg>`;
+document.addEventListener('error',e=>{const g=e.target;if(g.tagName!=='IMG'||!g.dataset.id)return;const p=by(g.dataset.id);if(g.dataset.th&&p.big!==p.img){g.removeAttribute('data-th');p.img=p.big;g.src=p.big}else g.outerHTML=pic({...p,img:''})},true);
 const KIT=['Camera','Đầu ghi','Wifi và router','Switch','Bộ lưu điện','Màn hình'];
 function kitForm(){$('kit').innerHTML=KIT.map((c,i)=>`<div class="kr"><label for="k${i}"><b>${c}</b></label><select id="k${i}" data-kit="${c}"><option value="">Không chọn</option>${P.filter(p=>p.c===c).map(p=>`<option value="${p.id}"${kit[c]?.[0]===p.id?' selected':''}>${p.n} (${vnd(p.v)})</option>`).join('')}</select><input id="kq${i}" data-kit="${c}" type="number" min="1" max="99" value="${kit[c]?.[1]||1}" aria-label="Số lượng ${c}"></div>`).join('')}
 function kitSum(){const a=KIT.filter(c=>by(kit[c]?.[0])).map(c=>[by(kit[c][0]),kit[c][1]]);save('vh-kit',kit);
  const f=fee(a);$('sum').innerHTML=a.length?`Tổng trọn bộ<b>${vnd(a.reduce((s,[p,q])=>s+p.v*q,0)+(inst?f:0))}</b><ul>${a.map(([p,q])=>`<li>${q} × ${p.n}: ${vnd(p.v*q)}</li>`).join('')}${inst&&f?`<li>Công lắp đặt cơ bản: ${vnd(f)}</li>`:''}</ul>${f?`<label for="ki"><input type="checkbox" id="ki" data-inst="1"${inst?' checked':''}>Lắp đặt tận nơi (+${vnd(f)})</label>`:''}<button data-kitadd="1">Thêm cả bộ vào giỏ</button><p style="font-size:14px;margin-top:12px">Phí lắp cơ bản trong bán kính 20 km từ chi nhánh, chưa gồm VAT, công đi dây và vật tư. Nhân viên cần kiểm tra tương thích trước khi giao.</p>`:'Chưa chọn thiết bị nào.'}
 
-function list(){
- const q=norm($('q').value).split(/\s+/).filter(Boolean),m=+$('max').value,s=+$('sort').value;
- let a=P.filter(p=>(cat==='Tất cả'||p.c===cat)&&(!m||cost(p)<m)&&q.every(w=>norm(p.n+' '+p.c+' '+Object.values(p.s).join(' ')).includes(w)));
- if(s)a.sort((x,y)=>s*(cost(x)-cost(y)));
- $('cats').innerHTML=['Tất cả',...new Set(P.map(p=>p.c))].map(c=>`<button data-cat="${c}" aria-pressed="${c===cat}">${c}</button>`).join('');
- $('grid').innerHTML=a.map(p=>`<article class="p"><button class="im${p.img?' w':''}" data-open="${p.id}" aria-label="Phóng to ảnh ${p.n}">${pic(p)}<svg class="i" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></button><div><h3>${p.n}</h3><p class="note">${Object.values(p.s).slice(0,3).join(', ')}</p><div>${p.o?`<del>${vnd(p.o)}</del><br>`:''}<span class="price">${vnd(cost(p))}</span></div><div class="two"><button class="line${cmp.includes(p.id)?' on':''}" data-cmp="${p.id}" aria-pressed="${cmp.includes(p.id)}">${cmp.includes(p.id)?'Đang so sánh':'So sánh'}</button><button class="main" data-add="${p.id}">Thêm vào giỏ</button></div></div></article>`).join('')||'<p>Không có sản phẩm phù hợp. Thử từ khóa khác hoặc bỏ bớt bộ lọc.</p>';
+const grp=()=>MENU.find(g=>g[0]===cat||g[1].includes(cat)),key=p=>p.f??=norm([p.n,p.c,p.b,p.m,...Object.values(p.s)].join(' '));
+function list(more){
+ if(more!==true)shown=24;
+ const q=norm($('q').value).split(/\s+/).filter(Boolean),m=+$('max').value,s=+$('sort').value,g=grp(),set=cat==='Tất cả'?null:g?.[0]===cat?g[1]:[cat];
+ const base=P.filter(p=>(!set||set.includes(p.c))&&(m>0?p.v&&p.v<m:m<0?!p.v:1)&&q.every(w=>key(p).includes(w))),bc={};
+ for(const p of base)if(p.b)bc[p.b]=(bc[p.b]||0)+1;if(brd&&!bc[brd])bc[brd]=0;
+ $('brd').innerHTML='<option value="">Mọi hãng</option>'+Object.entries(bc).sort((a,b)=>b[1]-a[1]).map(([b,n])=>`<option value="${esc(b)}"${b===brd?' selected':''}>${esc(b)} (${n})</option>`).join('');
+ const a=brd?base.filter(p=>p.b===brd):base;
+ if(s)a.sort((x,y)=>!x.v-!y.v||s*(x.v-y.v));
+ const has=new Set(P.map(p=>p.c)),btn=(c,on)=>`<button data-cat="${c}" aria-pressed="${on}">${c}</button>`;
+ $('cats').innerHTML=btn('Tất cả',cat==='Tất cả')+MENU.filter(x=>x[1].some(c=>has.has(c))).map(x=>btn(x[0],g===x)).join('');
+ $('subs').innerHTML=g&&g[1].filter(c=>has.has(c)).length>1?btn(g[0],cat===g[0]).replace(`>${g[0]}<`,'>Tất cả trong nhóm<')+g[1].filter(c=>has.has(c)).map(c=>btn(c,c===cat)).join(''):'';
+ $('cnt').textContent=a.length.toLocaleString('vi-VN')+' sản phẩm';
+ $('grid').innerHTML=a.slice(0,shown).map(p=>`<article class="p"><button class="im${p.img?' w':''}" data-open="${p.id}" aria-label="Phóng to ảnh ${p.n}">${pic(p)}<svg class="i" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></button><div><h3>${p.n}</h3><p class="note">${Object.values(p.s).slice(0,3).join(', ')}</p><div>${p.h?'<span class="off">Tạm hết hàng, gọi để đặt</span><br>':''}${p.o?`<del>${vnd(p.o)}</del><br>`:''}<span class="price${p.v?'':' ask'}">${gia(p.v)}</span></div><div class="two"><button class="line${cmp.includes(p.id)?' on':''}" data-cmp="${p.id}" aria-pressed="${cmp.includes(p.id)}">${cmp.includes(p.id)?'Đang so sánh':'So sánh'}</button><button class="main" data-add="${p.id}">Thêm vào giỏ</button></div></div></article>`).join('')||'<p>Không có sản phẩm phù hợp. Thử từ khóa khác hoặc bỏ bớt bộ lọc.</p>';
+ $('more').innerHTML=a.length>shown?`<button class="main" data-next="1">Xem thêm sản phẩm (còn ${(a.length-shown).toLocaleString('vi-VN')})</button>`:'';
 }
 function compare(){
  $('nc').textContent=cmp.length;const a=cmp.map(by);
  if(!a.length){$('cmp').innerHTML='<p style="margin-top:20px">Chưa chọn sản phẩm nào. Bấm “So sánh” ở sản phẩm anh/chị quan tâm.</p>';return}
- const v=a.map(p=>cost(p)),lo=Math.min(...v),hi=Math.max(...v),keys=[...new Set(a.flatMap(p=>Object.keys(p.s)))],row=(l,f)=>`<tr><th class="name" scope="row">${l}</th>${a.map(f).join('')}</tr>`;
+ need(a);const v=a.map(p=>cost(p)),vv=v.filter(Boolean),lo=Math.min(...vv),hi=Math.max(...vv),keys=[...new Set(a.flatMap(p=>Object.keys(p.s)))],row=(l,f)=>`<tr><th class="name" scope="row">${l}</th>${a.map(f).join('')}</tr>`;
  const sl=document.querySelector('#cmp .scroll')?.scrollLeft||0;
- $('cmp').innerHTML=`<div class="scroll"><table>${row('Sản phẩm',p=>`<td>${pic(p)}<b>${p.n}</b></td>`)}${row('Giá',(p,i)=>`<td><span class="price">${vnd(v[i])}</span><div class="bar" style="width:${v[i]/hi*100}%"></div><p style="margin-top:8px;font-size:15px">${a.length<2?'':v[i]===lo?'<span class="best">Giá thấp nhất</span>':'Cao hơn '+vnd(v[i]-lo)}</p></td>`)}${keys.map(k=>row(k,p=>`<td>${p.s[k]||'Chưa có thông tin'}</td>`)).join('')}${row('Chọn',p=>`<td><div class="row"><button class="main" data-add="${p.id}">Thêm vào giỏ</button><button class="line" data-cmp="${p.id}">Bỏ</button></div></td>`)}</table></div>`;
+ $('cmp').innerHTML=`<div class="scroll"><table>${row('Sản phẩm',p=>`<td>${pic(p)}<b>${p.n}</b></td>`)}${row('Giá',(p,i)=>`<td><span class="price${v[i]?'':' ask'}">${gia(v[i])}</span>${v[i]?`<div class="bar" style="width:${v[i]/hi*100}%"></div>`:''}<p style="margin-top:8px;font-size:15px">${vv.length<2||!v[i]?'':v[i]===lo?'<span class="best">Giá thấp nhất</span>':'Cao hơn '+vnd(v[i]-lo)}</p></td>`)}${keys.map(k=>row(k,p=>`<td>${p.s[k]||'Chưa có thông tin'}</td>`)).join('')}${a.some(p=>p.d.length)?row('Đặc điểm',p=>`<td>${p.d.length?`<ul style="padding-left:18px;margin:0;font-size:15px">${p.d.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:'Chưa có thông tin'}</td>`):''}${row('Chọn',p=>`<td><div class="row"><button class="main" data-add="${p.id}">Thêm vào giỏ</button><button class="line" data-cmp="${p.id}">Bỏ</button></div></td>`)}</table></div>`;
  document.querySelector('#cmp .scroll').scrollLeft=sl;
 }
 const total=()=>lines().reduce((s,[p,q])=>s+p.v*q,0)+(inst?fee(lines()):0);
 function basket(){
  $('nq').textContent=cart.reduce((s,x)=>s+x.q,0);$('order').hidden=!cart.length;$('order').style.display=cart.length?'':'none';
- $('lines').innerHTML=cart.map((x,i)=>{const p=by(x.id);return`<div class="li"><div><b>${p.n}</b></div><b>${vnd(cost(p)*x.q)}</b><div class="row"><button data-q="${i},-1" aria-label="Bớt một">−</button>${x.q}<button data-q="${i},1" aria-label="Thêm một">+</button></div></div>`}).join('')+(cart.length?`${fee(lines())?`<label class="inst" for="ci"><input type="checkbox" id="ci" data-inst="1"${inst?' checked':''}>Lắp đặt tận nơi (+${vnd(fee(lines()))})</label><p class="note">Phí cơ bản trong 20 km, chưa gồm VAT, đi dây và vật tư.</p>`:''}<div class="top" style="padding:14px 0 0"><b>Tổng cộng</b><span class="price">${vnd(total())}</span></div>`:'<p>Giỏ hàng đang trống.</p>');
+ $('lines').innerHTML=cart.map((x,i)=>{const p=by(x.id);return`<div class="li"><div><b>${p.n}</b></div><b>${gia(cost(p)*x.q)}</b><div class="row"><button data-q="${i},-1" aria-label="Bớt một">−</button>${x.q}<button data-q="${i},1" aria-label="Thêm một">+</button></div></div>`}).join('')+(cart.length?`${fee(lines())?`<label class="inst" for="ci"><input type="checkbox" id="ci" data-inst="1"${inst?' checked':''}>Lắp đặt tận nơi (+${vnd(fee(lines()))})</label><p class="note">Phí cơ bản trong 20 km, chưa gồm VAT, đi dây và vật tư.</p>`:''}<div class="top" style="padding:14px 0 0"><b>Tổng cộng</b><span class="price">${vnd(total())}</span></div>${lines().some(([p])=>!p.v)?'<p class="note">Chưa gồm sản phẩm chờ báo giá. Nhân viên sẽ báo giá qua Zalo hoặc điện thoại.</p>':''}`:'<p>Giỏ hàng đang trống.</p>');
 }
-function info(){const p=by(cur);$('info').innerHTML=`<span class="price">${vnd(cost(p))}</span>${p.o?` <del>${vnd(p.o)}</del>`:''}<dl>${Object.entries(p.s).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>${p.d.length?`<ul style="padding-left:18px;margin:0 0 14px;font-size:15px">${p.d.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}<div class="row"><button class="main" data-add="${p.id}">Thêm vào giỏ</button><button class="line${cmp.includes(p.id)?' on':''}" data-cmp="${p.id}">${cmp.includes(p.id)?'Đang so sánh':'So sánh'}</button></div>${FEE[p.c]?`<p class="note" style="margin-top:12px">Lắp đặt tận nơi từ ${vnd(FEE[p.c])}/thiết bị, trong 20 km.</p>`:''}<h3 style="margin:18px 0 6px">Gợi ý mua kèm</h3>${(MORE[p.c]||[]).map(by).filter(Boolean).map(m=>`<div class="more">${pic(m)}<div>${m.n}<br><b>${vnd(m.v)}</b></div><button data-more="${m.id}" aria-label="Thêm ${m.n}">Thêm</button></div>`).join('')}<p style="margin-top:16px;font-weight:600">Gọi nhân viên tư vấn</p>${STAFF.slice(0,3).map(([n,t])=>`<p>${n}: <a href="${TEL(t)}">${t}</a></p>`).join('')}`}
-const draw=()=>{save('vh-cmp',cmp);save('vh-cart',cart);list();compare();basket();if(cur&&$('det').open)info()};
+function info(){const p=by(cur);$('info').innerHTML=`<span class="price${p.v?'':' ask'}">${gia(cost(p))}</span>${p.o?` <del>${vnd(p.o)}</del>`:''}<dl>${Object.entries(p.s).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>${p.d.length?`<ul style="padding-left:18px;margin:0 0 14px;font-size:15px">${p.d.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}<div class="row"><button class="main" data-add="${p.id}">Thêm vào giỏ</button><button class="line${cmp.includes(p.id)?' on':''}" data-cmp="${p.id}">${cmp.includes(p.id)?'Đang so sánh':'So sánh'}</button></div>${FEE[p.c]?`<p class="note" style="margin-top:12px">Lắp đặt tận nơi từ ${vnd(FEE[p.c])}/thiết bị, trong 20 km.</p>`:''}${p.h?'<p class="note" style="margin-top:12px">Sản phẩm tạm hết hàng, gọi nhân viên để đặt.</p>':''}${MORE[p.c]?'<h3 style="margin:18px 0 6px">Gợi ý mua kèm</h3>':''}${(MORE[p.c]||[]).map(by).filter(Boolean).map(m=>`<div class="more">${pic(m)}<div>${m.n}<br><b>${gia(m.v)}</b></div><button data-more="${m.id}" aria-label="Thêm ${m.n}">Thêm</button></div>`).join('')}<p style="margin-top:16px;font-weight:600">Gọi nhân viên tư vấn</p>${STAFF.slice(0,3).map(([n,t])=>`<p>${n}: <a href="${TEL(t)}">${t}</a></p>`).join('')}`}
+const draw=()=>{save('vh-cmp',[...cmp,...wc]);save('vh-cart',[...cart,...wk]);list();compare();basket();if(cur&&$('det').open)info()};
 
 /* Phóng to, thu nhỏ ảnh */
 let z=1,x=0,y=0;const pts=new Map(),st=$('stage');
 const zoom=n=>{const o=z;z=Math.min(5,Math.max(1,n));x*=z/o;y*=z/o;place()};
 const place=()=>{const mx=st.clientWidth*(z-1)/2,my=st.clientHeight*(z-1)/2;x=Math.max(-mx,Math.min(mx,x));y=Math.max(-my,Math.min(my,y));if(st.firstElementChild)st.firstElementChild.style.transform=`translate(${x}px,${y}px) scale(${z})`;$('zv').textContent=Math.round(z*100)+'%'};
-const open=id=>{cur=id;const p=by(id);$('dn').textContent=p.n;st.innerHTML=pic(p);st.className=p.img?'w':'';if(!$('det').open)$('det').showModal();info();z=1;x=y=0;place()};
+const open=id=>{cur=id;const p=by(id);$('dn').textContent=p.n;st.innerHTML=pic(p,1);st.className=p.img?'w':'';if(!$('det').open)$('det').showModal();info();need([p]);z=1;x=y=0;place()};
 $('zi').onclick=()=>zoom(z+.5);$('zo').onclick=()=>zoom(z-.5);$('zr').onclick=()=>zoom(1);
 st.addEventListener('wheel',e=>{e.preventDefault();zoom(z*(e.deltaY<0?1.15:.87))},{passive:false});
 st.ondblclick=()=>zoom(z>1?1:2.5);
@@ -189,14 +204,14 @@ st.onpointermove=e=>{const o=pts.get(e.pointerId);if(!o)return;const g=pts.size=
 st.onpointerup=st.onpointercancel=e=>pts.delete(e.pointerId);
 
 /* Khung tư vấn: câu trả lời mẫu theo quy tắc. Khi có máy chủ, thay reply() bằng lệnh gọi API. */
-const say=(t,me,items=[])=>{const p=document.createElement('p');if(me){p.className='me';p.textContent=t}else p.innerHTML=esc(t).replace(/\(0\d{2}\) [\d ]{8,11}\d|\b0\d{3} \d{2,3} \d{2,3}(?: \d{2})?\b|\b1900 9259\b/g,n=>`<a href="${TEL(n)}">${n}</a>`);$('log').append(p);for(const i of items){const b=document.createElement('button');b.dataset.open=i.id;b.textContent=i.n+': '+vnd(cost(i));$('log').append(b)}$('log').scrollTop=1e6};
+const say=(t,me,items=[])=>{const p=document.createElement('p');if(me){p.className='me';p.textContent=t}else p.innerHTML=esc(t).replace(/\(0\d{2}\) [\d ]{8,11}\d|\b0\d{3} \d{2,3} \d{2,3}(?: \d{2})?\b|\b1900 9259\b/g,n=>`<a href="${TEL(n)}">${n}</a>`);$('log').append(p);for(const i of items){const b=document.createElement('button');b.dataset.open=i.id;{const d=document.createElement('textarea');d.innerHTML=i.n;b.textContent=d.value+': '+vnd(cost(i))};$('log').append(b)}$('log').scrollTop=1e6};
 const KW={'Laptop':/laptop|xach tay/,'Máy bộ':/may bo|\bpc\b|may tinh ban|de ban/,'Màn hình':/man hinh/,'Wifi và router':/wifi|router|bo phat/,'Switch':/switch/,'Camera':/camera/,'Đầu ghi':/dau ghi/,'Máy in':/may in/,'Bộ lưu điện':/luu dien|\bups\b/,'Khóa cửa':/khoa/,'Máy chấm công':/cham cong/};
 function reply(t){
  const s=norm(t),m=s.match(/(\d+(?:[.,]\d+)?)\s*(tr|cu\b)/),b=m?parseFloat(m[1].replace(',','.'))*1e6:0,c=Object.keys(KW).filter(k=>KW[k].test(k==='Wifi và router'?s.replace(/camera wifi/g,''):s));
  if(/nhan vien|hotline|goi|dia chi|chi nhanh|lien he|zalo/.test(s))return[STAFF.map(x=>x.join(': ')).join('\n')];
  if(/bao hanh/.test(s)&&!c.length)return['Thời hạn bảo hành tùy sản phẩm. Anh/chị gọi 1900 9259 để tra cứu bảo hành nhé.'];
  if(/giao hang|van chuyen|doi tra|tra gop/.test(s))return['Phần này em chưa có thông tin chính thức. Anh/chị gọi hotline để nhân viên trả lời chính xác nhé.'];
- if(c.length||b){const a=P.filter(p=>(!c.length||c.includes(p.c))&&(!b||cost(p)<=b)).sort((p,q)=>b?cost(q)-cost(p):cost(p)-cost(q)).slice(0,3);return a.length?['Em gợi ý các sản phẩm này, bấm để xem chi tiết:',a]:['Chưa có sản phẩm trong mức giá đó. Anh/chị tăng ngân sách hoặc gọi hotline để được báo giá nhé.']}
+ if(c.length||b){const a=P.filter(p=>p.v&&!p.h&&(!c.length||c.includes(p.c))&&(!b||cost(p)<=b)).sort((p,q)=>b?cost(q)-cost(p):cost(p)-cost(q)).slice(0,3);return a.length?['Em gợi ý các sản phẩm này, bấm để xem chi tiết:',a]:['Chưa có sản phẩm trong mức giá đó. Anh/chị tăng ngân sách hoặc gọi hotline để được báo giá nhé.']}
  return['Anh/chị cần loại thiết bị nào và ngân sách khoảng bao nhiêu? Ví dụ: “camera dưới 1 triệu”.'];
 }
 const ask=t=>{say(t,1);const[r,a]=reply(t);say(r,0,a)};
@@ -211,7 +226,8 @@ $('posts').innerHTML=(window.POSTS||[]).map(p=>`<a href="${esc(p.u)}" target="_b
 const pop=(i,o)=>{const s=$(i).hidden;$(o).hidden=true;$(i).hidden=!s};
 $('bh').onclick=()=>pop('hot','chat');$('bc').onclick=()=>pop('chat','hot');$('openCart').onclick=()=>$('cart').showModal();
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.cat){cat=d.cat;list()}
+ if(d.cat){cat=d.cat;brd='';if(d.go)$('q').value='';list();if(d.go){$('menu').close();$('san-pham').scrollIntoView()}}
+ if(d.next){shown+=24;list(true)}
  if(d.open)open(d.open);
  if(d.ask)ask(d.ask);
  if('close'in d)b.closest('dialog').close();
@@ -227,11 +243,13 @@ document.addEventListener('change',e=>{if(!e.target.dataset.inst)return;const id
 $('svc').innerHTML='<button id="openPrice">Bảng giá lắp đặt, bảo trì</button>'+SVC.slice(1).map(([t,u])=>`<a href="${V+u}" target="_blank" rel="noopener">${t}</a>`).join('');
 $('ptb').innerHTML=PRICE.map(([h,a])=>`<h3>${h}</h3><dl>${a.map(([t,g,n])=>`<div><dt>${t}${n?`<small>${n}</small>`:''}</dt><dd>${g}</dd></div>`).join('')}</dl>`).join('')+`<p class="note">Công lắp đặt tối thiểu 200.000 ₫ mỗi lần. Giá tham khảo từ 01/09/2023, trong 20 km quanh chi nhánh, chưa gồm VAT và phí thuê giàn giáo, xe cẩu. Vị trí khó hoặc xa hơn báo giá theo khảo sát. Gọi <a href="${TEL('1900 9259')}">1900 9259</a> để được báo giá chính xác. <a href="${V+SVC[0][1]}" target="_blank" rel="noopener">Xem bản đầy đủ</a></p>`;
 $('openPrice').onclick=()=>$('price').showModal();
-$('q').oninput=$('max').onchange=$('sort').onchange=list;
+let qt;$('q').oninput=()=>{clearTimeout(qt);qt=setTimeout(list,150)};$('max').onchange=$('sort').onchange=()=>list();$('brd').onchange=e=>{brd=e.target.value;list()};
+$('openMenu').onclick=()=>{const n={};P.forEach(p=>n[p.c]=(n[p.c]||0)+1);$('mn').innerHTML=MENU.map(([g,a])=>{const c=a.filter(x=>n[x]);return c.length?`<h3>${g}</h3><div class="row">${c.map(x=>`<button data-cat="${x}" data-go="1">${x} <span>${n[x].toLocaleString('vi-VN')}</span></button>`).join('')}</div>`:''}).join('');$('menu').showModal()};
+document.querySelector('.go').onclick=e=>{if(e.target.closest('a'))$('menu').close()};
 const showOrder=on=>{$('sent').hidden=!on;$('lines').hidden=on;$('order').style.display=on||!cart.length?'none':''};
 const copy=async()=>{try{await navigator.clipboard.writeText($('otx').textContent);$('cpm').textContent='Đã sao chép đơn. Mở Zalo, dán vào khung chat rồi bấm gửi.'}catch{$('cpm').textContent='Chọn và sao chép nội dung bên dưới, rồi dán vào khung chat Zalo.'}};
 $('order').onsubmit=e=>{e.preventDefault();const a=cart.map(x=>[by(x.id),x.q]),dec=document.createElement('textarea'),t=h=>{dec.innerHTML=h;return dec.value};
- $('otx').textContent=['ĐƠN HÀNG TỪ WEBSITE','Họ tên: '+$('cn').value.trim(),'Điện thoại: '+$('cp').value.trim(),...($('ca').value.trim()?['Địa chỉ: '+$('ca').value.trim()]:[]),'',...a.map(([p,q])=>`${q} x ${t(p.n)}: ${vnd(p.v*q)}`),...(inst&&fee(a)?['Công lắp đặt cơ bản: '+vnd(fee(a))]:[]),'','Tổng cộng: '+vnd(total())].join('\n');
+ $('otx').textContent=['ĐƠN HÀNG TỪ WEBSITE','Họ tên: '+$('cn').value.trim(),'Điện thoại: '+$('cp').value.trim(),...($('ca').value.trim()?['Địa chỉ: '+$('ca').value.trim()]:[]),'',...a.map(([p,q])=>`${q} x ${t(p.n)}: ${gia(p.v*q)}`),...(inst&&fee(a)?['Công lắp đặt cơ bản: '+vnd(fee(a))]:[]),'','Tổng cộng: '+vnd(total())+(a.some(([p])=>!p.v)?' (chưa gồm sản phẩm chờ báo giá)':'')].join('\n');
  $('oz').href='https://zalo.me/'+SHOP.zalo;showOrder(true);copy()};
 $('cpy').onclick=copy;$('back').onclick=()=>showOrder(false);$('cart').addEventListener('close',()=>showOrder(false));
 // Bấm số: điện thoại mở cuộc gọi, đồng thời sao chép số phòng khi máy hoặc khung xem không gọi được
@@ -239,6 +257,16 @@ document.addEventListener('click',e=>{const a=e.target.closest?.('a[href^="tel:"
 // Đếm người truy cập: dán mã đo lường Google Analytics (dạng G-XXXXXXXXXX) vào GA, để trống là tắt
 const GA='';
 if(/^G-\w+$/.test(GA)&&window===window.top){const g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id='+GA;document.head.append(g);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',GA)}
+// Mô tả sản phẩm trong kho: chỉ tải khi khách mở hoặc so sánh
+const got={};
+function need(a){for(const p of a){if(!p.x||p.ok)continue;p.ok=1;const n=p.id%64;(got[n]??=fetch('mota/'+n+'.json').then(r=>r.json()).catch(()=>({}))).then(m=>{p.d=m[p.id]||[];if(!p.d.length)return;if(cur===p.id&&$('det').open)info();if(cmp.includes(p.id))compare()})}}
+// Kho hàng Vũ Hoàng (kho.js) tải sau để trang mở nhanh
+window.khoReady=()=>{const{up,subs,brands,rows}=window.KHO;for(const[i,n,m,c,v,o,b,st,im,th]of rows){const id=String(i),B=brands[b]||'',e=ix.get(id);if(e){e.b=B;e.m=m;delete e.f;continue}
+ const big=im?up+im:'',p={id,x:1,n:esc(n),m,b:B,c:subs[c][0],k:subs[c][1],v,o,h:!st,d:[],s:{},big,img:th?big.replace(/\.(\w+)$/,'-300x300.$1'):big};if(B)p.s['Hãng']=esc(B);if(m)p.s['Mã sản phẩm']=esc(m);P.push(p);ix.set(id,p)}
+ delete window.KHO;for(const i of wc)if(by(i)&&cmp.length<4)cmp.push(i);cart.push(...wk.filter(x=>by(x.id)));wc=[];wk=[];draw()};
+P.forEach(p=>{if(p.id[0]==='t')p.b=(p.n.match(/ASUS|Lenovo|HP|Acer|H3C|Canon|Epson/)||[''])[0].toUpperCase()});
+if(FRAME)$('cnt').insertAdjacentHTML('beforebegin',`<p class="note" style="margin-top:12px">Đây là khung xem thử, chỉ có sản phẩm mẫu. <a href="${SITE}" target="_blank" rel="noopener" style="font-weight:600;color:var(--rt)">Mở trang web để xem hơn 6.600 sản phẩm</a></p>`);
+else{const g=document.createElement('script');g.src='kho.js';g.async=true;document.body.append(g)}
 const F=['q','max','sort','cn','cp','msg','ca'],hot=window.claude?.hot;
 hot?.snapshot?.(()=>({f:F.map(i=>$(i).value),cat}));
 const start=d=>{d?.f?.forEach((v,i)=>$(F[i]).value=v);if(d?.cat)cat=d.cat;draw()};
