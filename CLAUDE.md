@@ -7,4 +7,5 @@
 
 Trang tĩnh, không cần build. `index.html`: giao diện, thông tin liên hệ (SHOP, BRANCH, STAFF). `data.js`: sản phẩm và tin. `img/`: ảnh.
 Đặt hàng: trang soạn nội dung đơn, khách tự dán và gửi vào Zalo OA của công ty (không có máy chủ).
-Chưa làm: trợ lý AI thật. Anh Quân sẽ dựng máy chủ sau, khi đó hướng dẫn từng bước rồi thay hàm reply() bằng lệnh gọi máy chủ (khóa API chỉ nằm trên máy chủ). Tự cập nhật giá cũng chưa làm.
+Phí lắp đặt (FEE) theo bảng giá Vũ Hoàng Service từ 01/09/2023, cần anh Quân duyệt lại. Gợi ý mua kèm: MORE.
+Chưa làm: trả góp, chi nhánh còn hàng, trợ lý AI thật. Anh Quân sẽ dựng máy chủ sau, khi đó hướng dẫn từng bước rồi thay hàm reply() bằng lệnh gọi máy chủ (khóa API chỉ nằm trên máy chủ). Tự cập nhật giá cũng chưa làm.
