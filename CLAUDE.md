@@ -6,4 +6,5 @@
 - Chi nhánh: Hà Nội (chị Nga, 0913 803 803), Nha Trang (Hiếu, 0915 810 810, thay cho Đà Nẵng), TP. Hồ Chí Minh (Mr. Quân, 0903 682 222).
 
 Trang tĩnh, không cần build. `index.html`: giao diện, thông tin liên hệ (SHOP, BRANCH, STAFF). `data.js`: sản phẩm và tin. `img/`: ảnh.
-Chưa làm: gửi đơn hàng thật, trợ lý AI thật (khóa API phải nằm trên máy chủ), tự cập nhật giá.
+Đặt hàng: trang soạn nội dung đơn, khách tự dán và gửi vào Zalo OA của công ty (không có máy chủ).
+Chưa làm: trợ lý AI thật. Anh Quân sẽ dựng máy chủ sau, khi đó hướng dẫn từng bước rồi thay hàm reply() bằng lệnh gọi máy chủ (khóa API chỉ nằm trên máy chủ). Tự cập nhật giá cũng chưa làm.
