@@ -186,7 +186,7 @@ st.onpointermove=e=>{const o=pts.get(e.pointerId);if(!o)return;const g=pts.size=
 st.onpointerup=st.onpointercancel=e=>pts.delete(e.pointerId);
 
 /* Khung tư vấn: câu trả lời mẫu theo quy tắc. Khi có máy chủ, thay reply() bằng lệnh gọi API. */
-const say=(t,me,items=[])=>{const p=document.createElement('p');p.textContent=t;if(me)p.className='me';$('log').append(p);for(const i of items){const b=document.createElement('button');b.dataset.open=i.id;b.textContent=i.n+': '+vnd(cost(i));$('log').append(b)}$('log').scrollTop=1e6};
+const say=(t,me,items=[])=>{const p=document.createElement('p');if(me){p.className='me';p.textContent=t}else p.innerHTML=esc(t).replace(/\(0\d{2}\) [\d ]{8,11}\d|\b0\d{3} \d{2,3} \d{2,3}(?: \d{2})?\b|\b1900 9259\b/g,n=>`<a href="${TEL(n)}">${n}</a>`);$('log').append(p);for(const i of items){const b=document.createElement('button');b.dataset.open=i.id;b.textContent=i.n+': '+vnd(cost(i));$('log').append(b)}$('log').scrollTop=1e6};
 const KW={'Laptop':/laptop|xach tay/,'Máy bộ':/may bo|\bpc\b|may tinh ban|de ban/,'Màn hình':/man hinh/,'Wifi và router':/wifi|router|bo phat/,'Switch':/switch/,'Camera':/camera/,'Đầu ghi':/dau ghi/,'Máy in':/may in/,'Bộ lưu điện':/luu dien|\bups\b/,'Khóa cửa':/khoa/,'Máy chấm công':/cham cong/};
 function reply(t){
  const s=norm(t),m=s.match(/(\d+(?:[.,]\d+)?)\s*(tr|cu\b)/),b=m?parseFloat(m[1].replace(',','.'))*1e6:0,c=Object.keys(KW).filter(k=>KW[k].test(k==='Wifi và router'?s.replace(/camera wifi/g,''):s));
@@ -202,8 +202,8 @@ $('quick').innerHTML=['Camera dưới 1 triệu','Wifi dưới 2 triệu','Gặp
 $('ask').onsubmit=e=>{e.preventDefault();const t=$('msg').value.trim();if(t){ask(t);$('msg').value=''}};
 
 $('brand').textContent=SHOP.name;if(SHOP.logo){const g=new Image();g.src=SHOP.logo;g.alt=SHOP.name;g.style.cssText='height:40px;display:block';$('brand').replaceChildren(g)}
-$('br').innerHTML=BRANCH.map(b=>`<div><p>${b.area}</p><h3>${b.city}</h3><p style="margin-bottom:0">Liên hệ: ${b.who}</p><a class="tel" href="${TEL(b.tel)}">${b.tel}</a>${b.loc.map(([a,m])=>`<div class="loc"><p>${a}</p>${m?`<a href="${m}" target="_blank" rel="noopener">Xem Google Maps</a>`:''}</div>`).join('')}<div class="row"><a href="https://zalo.me/${SHOP.zalo}" target="_blank" rel="noopener">Chat Zalo</a></div></div>`).join('');
-$('staff').innerHTML=STAFF.map(([n,t])=>`<li>${n}<a href="${TEL(t)}">${t}</a></li>`).join('');
+$('br').innerHTML=BRANCH.map(b=>`<div><p>${b.area}</p><h3>${b.city}</h3><p style="margin-bottom:0">Liên hệ: ${b.who}</p><a class="tel" href="${TEL(b.tel)}" aria-label="Gọi ${b.who} ${b.tel}">Gọi ${b.tel}</a>${b.loc.map(([a,m])=>`<div class="loc"><p>${a}</p>${m?`<a href="${m}" target="_blank" rel="noopener">Xem Google Maps</a>`:''}</div>`).join('')}<div class="row"><a href="https://zalo.me/${SHOP.zalo}" target="_blank" rel="noopener">Chat Zalo</a></div></div>`).join('');
+$('staff').innerHTML=STAFF.map(([n,t])=>`<li>${n}<a href="${TEL(t)}" aria-label="Gọi ${n} ${t}">Gọi ${t}</a></li>`).join('');
 $('posts').innerHTML=(window.POSTS||[]).map(p=>`<a href="${esc(p.u)}" target="_blank" rel="noopener">${esc(p.t)}<span class="note">Vũ Hoàng Telecom, ${esc(p.d)}</span></a>`).join('');
 const pop=(i,o)=>{const s=$(i).hidden;$(o).hidden=true;$(i).hidden=!s};
 $('bh').onclick=()=>pop('hot','chat');$('bc').onclick=()=>pop('chat','hot');$('openCart').onclick=()=>$('cart').showModal();
@@ -229,6 +229,11 @@ $('order').onsubmit=e=>{e.preventDefault();const a=cart.map(x=>[by(x.id),x.q]),d
  $('otx').textContent=['ĐƠN HÀNG TỪ WEBSITE','Họ tên: '+$('cn').value.trim(),'Điện thoại: '+$('cp').value.trim(),...($('ca').value.trim()?['Địa chỉ: '+$('ca').value.trim()]:[]),'',...a.map(([p,q])=>`${q} x ${t(p.n)}: ${vnd(p.v*q)}`),...(inst&&fee(a)?['Công lắp đặt cơ bản: '+vnd(fee(a))]:[]),'','Tổng cộng: '+vnd(total())].join('\n');
  $('oz').href='https://zalo.me/'+SHOP.zalo;showOrder(true);copy()};
 $('cpy').onclick=copy;$('back').onclick=()=>showOrder(false);$('cart').addEventListener('close',()=>showOrder(false));
+// Bấm số: điện thoại mở cuộc gọi, đồng thời sao chép số phòng khi máy hoặc khung xem không gọi được
+document.addEventListener('click',e=>{const a=e.target.closest?.('a[href^="tel:"]');if(!a)return;const n=a.getAttribute('href').slice(4),m=window!==window.top?'Khung xem thử không gọi được. Hãy mở trang web bằng trình duyệt để bấm gọi. Số: '+n:'Đang gọi '+n;toast(m);navigator.clipboard?.writeText(n).then(()=>toast(m+' (đã sao chép số)'),()=>{})});
+// Đếm người truy cập: dán mã đo lường Google Analytics (dạng G-XXXXXXXXXX) vào GA, để trống là tắt
+const GA='';
+if(/^G-\w+$/.test(GA)&&window===window.top){const g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id='+GA;document.head.append(g);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',GA)}
 const F=['q','max','sort','cn','cp','msg','ca'],hot=window.claude?.hot;
 hot?.snapshot?.(()=>({f:F.map(i=>$(i).value),cat}));
 const start=d=>{d?.f?.forEach((v,i)=>$(F[i]).value=v);if(d?.cat)cat=d.cat;draw()};
