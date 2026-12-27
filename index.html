@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vũ Hoàng Telecom demo</title>
+<meta name="claude:search" content="Bản demo website bán camera, thiết bị mạng, máy tính của Vũ Hoàng Telecom, tông đỏ. Khách lọc sản phẩm, tự cấu hình trọn bộ, so sánh giá cạnh nhau, phóng to ảnh, thêm vào giỏ hàng, xem hotline nhân viên, Zalo, ba chi nhánh và bài viết tư vấn và khung chat mẫu. Online store, computer shop, e-commerce prototype.">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a0b0c);--ink:light-dark(#210a0c,#fdeeee);--mut:light-dark(#6b4a4c,#d0aeb0);--card:light-dark(#fff,#2a1214);--pic:light-dark(#fbe6e6,#3d1a1d);--line:light-dark(#ecd2d3,#52282b);--red:#d0111b;--deep:#8f0810;--rt:light-dark(#c00d17,#ff8087);--sun:#ffd23f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,4.6vw,52px);line-height:1.1;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(26px,3.2vw,38px);line-height:1.15;font-weight:800}h3{font-size:17px;line-height:1.35;font-weight:600}
+.band{padding:clamp(32px,5vw,64px) max(16px,calc((100vw - 1240px)/2),4vw)}
+a{color:inherit}button,input,select{font:inherit;color:inherit;min-height:44px;border-radius:8px}
+button{cursor:pointer;border:0;padding:8px 16px;font-weight:600;background:var(--pic)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 2px #210a0c}
+input,select{border:1px solid var(--line);background:var(--card);padding:8px 12px;font-size:16px;width:100%}
+.main{background:var(--red);color:#fff}.main:hover{background:var(--deep)}
+.sun{background:var(--sun);color:#210a0c;display:inline-flex;align-items:center;min-height:48px;padding:8px 20px;border-radius:8px;font-weight:600;text-decoration:none}
+.line{background:none;border:1px solid currentColor}
+.note{color:var(--mut);font-size:14px}svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;padding:8px max(16px,calc((100vw - 1240px)/2),4vw);display:flex;gap:4px 18px;align-items:center}
+header b{font-size:19px;font-weight:800;margin-right:auto;line-height:1.15}header a{text-decoration:none;padding:10px 0;white-space:nowrap}
+header button{background:#fff;color:var(--deep);white-space:nowrap}
+.hero{background:var(--red);color:#fff;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px;align-items:center;padding-block:clamp(28px,4vw,56px) 0;overflow:hidden}
+.hero p{margin:16px 0 24px;font-size:17px;max-width:46ch}.hero>div{padding-bottom:clamp(28px,4vw,56px)}.hero .row a+a{color:#fff;align-self:center;padding:10px}
+.hero>div{position:relative;z-index:1}.hero>svg{overflow:visible;width:112%;display:block;align-self:end}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tools{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin:20px 0 12px}
+.cats button[aria-pressed=true]{background:var(--red);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:20px}
+.p{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.p .im{padding:0;border-radius:0;background:var(--pic);position:relative;display:block;width:100%}.im .pic{width:100%;display:block;aspect-ratio:4/3;object-fit:contain}.p .im.w,#stage.w{background:#fff}.p del{font-size:14px;color:var(--mut);font-weight:400}.src{font-size:13px;color:var(--mut)}
+.im .i{position:absolute;right:12px;bottom:12px;color:var(--rt)}
+.p>div{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}.p .note{flex:1}
+.price{font-size:22px;font-weight:800;color:var(--rt);white-space:nowrap;font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.two button{padding:8px 6px;font-size:15px}
+button.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+.news{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:32px;margin-top:24px}.news h3{font-size:21px;font-weight:800;margin-bottom:10px}.news p+p{margin-top:10px}.cmp{background:var(--pic)}.scroll{overflow-x:auto;margin-top:20px;background:var(--card);border-radius:12px}
+table{border-collapse:collapse;width:100%}th,td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);min-width:170px}
+th.name{position:sticky;left:0;background:var(--card);min-width:104px;width:130px;font-weight:600;font-size:14px;z-index:1}
+td .pic{width:110px;height:84px;object-fit:contain;display:block;margin-bottom:8px;border-radius:8px}td img.pic{background:#fff}.kit{display:grid;grid-template-columns:3fr 2fr;gap:28px;margin-top:20px;align-items:start}.kr{display:grid;grid-template-columns:120px 1fr 76px;gap:10px;align-items:center;margin-bottom:10px}.sum{background:var(--red);color:#fff;border-radius:12px;padding:20px}.sum b{display:block;font-size:34px;font-weight:800;line-height:1.2;margin:4px 0 12px}.sum button{background:#fff;color:var(--deep);margin-top:14px}.sum li{margin-bottom:4px}.sum ul{margin:0;padding-left:18px;font-size:15px}.posts{columns:2 300px;column-gap:32px;margin-top:28px;border-top:1px solid var(--line);padding-top:20px}.posts a{display:block;break-inside:avoid;padding:10px 0;font-weight:600}.posts span{display:block;font-weight:400}.bar{height:12px;border-radius:6px;background:var(--red);margin-top:6px}.best{display:inline-block;background:var(--sun);color:#210a0c;border-radius:6px;padding:2px 8px;font-size:14px;font-weight:600}
+footer{background:var(--deep);color:#fff}.br{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin:28px 0}
+.br h3{font-size:24px;font-weight:800}.br p{margin:8px 0}.br .loc{padding:12px 0;border-top:1px solid #ffffff50}.br .loc p{margin:0 0 6px}.br .tel{font-size:20px;font-weight:600;display:inline-block;padding:8px 0}
+.br .row>*{border:1px solid #ffffff90;background:none;color:#fff;border-radius:8px;padding:9px 14px;text-decoration:none;min-height:44px;font-weight:600}
+footer .note{color:#ffdcdc}
+dialog{border:0;border-radius:14px;background:var(--bg);color:var(--ink);padding:0;width:min(1000px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}dialog::backdrop{background:#210a0cc0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px}
+.det{display:grid;grid-template-columns:3fr 2fr;gap:22px;padding:0 18px 20px}
+#stage{background:var(--pic);border-radius:12px;overflow:hidden;touch-action:none;cursor:grab;aspect-ratio:4/3}#stage .pic{width:100%;height:100%;object-fit:contain;transform-origin:center;pointer-events:none}
+.zoom{margin-top:10px}.zoom output{min-width:56px;text-align:center;font-weight:600}
+.det label{display:block;font-weight:600;font-size:15px;margin-top:10px}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:12px 0;font-size:15px}dt{color:var(--mut)}dd{margin:0}
+#cart{width:min(560px,calc(100vw - 24px))}#cart form,#lines{padding:0 18px 18px}.li{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line)}.li button{min-width:44px;padding:4px}
+#cart form{display:grid;gap:10px}
+.fab{position:fixed;right:14px;bottom:14px;z-index:6;display:grid;gap:8px}.fab>*{width:56px;height:56px;border-radius:50%;padding:0;display:grid;place-items:center;background:var(--red);color:#fff;border:2px solid #fff;font-size:14px;font-weight:600;text-decoration:none}.fab .z{background:#0068ff}
+.pop{position:fixed;right:82px;bottom:14px;z-index:7;width:min(350px,calc(100vw - 96px));background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 36px #210a0c55;overflow:hidden}.pop[hidden]{display:none}
+.pop .top{background:var(--red);color:#fff;padding:8px 8px 8px 16px}.pop .top button{background:none}
+.pop ul{list-style:none;margin:0;padding:6px 16px 12px}.pop li{padding:10px 0;border-bottom:1px solid var(--line)}.pop li a{font-size:20px;font-weight:800;color:var(--rt);display:block}
+#log{height:min(320px,46dvh);overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px;font-size:15px}#log>p{background:var(--pic);border-radius:12px;padding:8px 12px;max-width:88%;align-self:start;white-space:pre-line}#log>.me{background:var(--red);color:#fff;align-self:end}#log button{text-align:left;font-size:14px}
+#ask{display:flex;gap:8px;padding:10px}.quick{padding:0 10px}.quick button{font-size:14px;padding:6px 10px}
+#toast{position:fixed;left:16px;bottom:16px;z-index:9;background:#210a0c;color:#fff;border:1px solid #fff6;padding:12px 16px;border-radius:8px;max-width:calc(100vw - 110px)}#toast:empty{display:none}
+@media(max-width:800px){header a{display:none}.hero,.det,.br,.kit{grid-template-columns:minmax(0,1fr)}.hero>div{padding-bottom:0}.tools{grid-template-columns:1fr 1fr}.tools :first-child{grid-column:1/-1}}
+@media(max-width:560px){.kr{grid-template-columns:1fr 76px}.kr label{grid-column:1/-1}.grid{grid-template-columns:minmax(0,1fr)}th.name{min-width:88px;width:88px;padding-inline:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff5a4e"/><stop offset="1" stop-color="#8f0810"/></linearGradient>
+<linearGradient id="met" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f7f3f3"/><stop offset="1" stop-color="#bfb3b4"/></linearGradient>
+<linearGradient id="blk" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#4a3436"/><stop offset="1" stop-color="#1c0d0f"/></linearGradient></defs></svg>
+
+<header><b id="brand"></b><a href="#san-pham">Sản phẩm</a><a href="#cau-hinh">Tự cấu hình</a><a href="#so-sanh">So sánh giá (<span id="nc">0</span>)</a><a href="#tin-tuc">Tin tức</a><a href="#lien-he">Liên hệ</a><button id="openCart">Giỏ hàng (<span id="nq">0</span>)</button></header>
+
+<section class="band hero"><div><h1>Thiết bị tin học và công nghệ thông tin</h1>
+<p>Camera, đầu ghi, wifi, switch, laptop, máy bộ, màn hình và máy in. Tự ghép trọn bộ, đặt giá cạnh nhau rồi mới quyết định mua.</p>
+<div class="row"><a class="sun" href="#san-pham">Xem sản phẩm</a><a href="#so-sanh">So sánh giá</a></div></div>
+<svg viewBox="0 0 640 420" role="img" aria-label="Máy chủ, màn hình, laptop và bộ phát wifi">
+<circle cx="350" cy="250" r="235" fill="#e63a35"/><path d="M-1500 378h2600v42H-1500z" fill="#8f0810"/>
+<g><path d="M40 90h150v288H40z" fill="url(#blk)"/><path d="M178 90h12v288h-12z" fill="#0f0506"/><g id="rack"></g></g>
+<path d="M392 270h46v92h-46z" fill="#a89a9b"/><path d="M350 362h130v16H350z" fill="url(#met)"/><rect x="224" y="56" width="384" height="232" rx="12" fill="#1c0d0f"/><rect x="236" y="68" width="360" height="206" rx="4" fill="url(#scr)"/><path d="M236 214c80-70 130 40 210-30s110-40 150-70v156a4 4 0 0 1-4 4H240a4 4 0 0 1-4-4z" fill="#ffd23f" opacity=".85"/><path d="M236 244c90-50 150 30 230-20s90-20 130-40v86a4 4 0 0 1-4 4H240a4 4 0 0 1-4-4z" fill="#fff" opacity=".85"/>
+<path d="M120 392h330l-16 12H136z" fill="#5c040a"/><rect x="164" y="212" width="244" height="160" rx="10" fill="#2a1517"/><rect x="173" y="221" width="226" height="140" fill="#fff"/><path d="M173 221h226v30H173z" fill="#d0111b"/><path d="M188 268h58v52h-58zM258 268h58v52h-58zM328 268h58v52h-58z" fill="#fbdcdc"/><path d="M188 330h40v12h-40zM258 330h40v12h-40zM328 330h40v12h-40z" fill="#d0111b"/><path d="M134 372h304l14 14a8 8 0 0 1-6 8H126a8 8 0 0 1-6-8z" fill="url(#met)"/><path d="M250 372h72l-5 7h-62z" fill="#9d8f90"/>
+<path d="M506 350V268M592 350V268" stroke="#fff" stroke-width="9" stroke-linecap="round"/><rect x="486" y="344" width="128" height="36" rx="10" fill="url(#met)"/><circle cx="506" cy="362" r="4" fill="#d0111b"/><circle cx="522" cy="362" r="4" fill="#d0111b"/></svg></section>
+
+<main><section class="band" id="san-pham"><h2>Sản phẩm</h2>
+<div class="tools"><input id="q" type="search" placeholder="Tìm laptop, camera, wifi…" aria-label="Tìm sản phẩm"><select id="max" aria-label="Khoảng giá"><option value="0">Mọi mức giá</option><option value="1e6">Dưới 1 triệu</option><option value="3e6">Dưới 3 triệu</option><option value="5e6">Dưới 5 triệu</option><option value="15e6">Dưới 15 triệu</option></select><select id="sort" aria-label="Sắp xếp"><option value="">Thứ tự gợi ý</option><option value="1">Giá thấp trước</option><option value="-1">Giá cao trước</option></select></div>
+<div class="row cats" id="cats"></div><p class="note" style="margin-top:12px">Giá lấy từ vuhoangtelecom.vn và tinhocngoisao.com ngày 27/12/2026, cần kiểm tra lại trước khi bán. Laptop, máy bộ và máy in đang dùng hình minh họa.</p><div class="grid" id="grid"></div></section>
+<section class="band" id="cau-hinh" style="border-top:1px solid var(--line)"><h2>Tự cấu hình trọn bộ</h2><p style="margin-top:8px">Chọn từng thiết bị và số lượng, tổng tiền tính ngay.</p><div class="kit"><div id="kit"></div><div class="sum" id="sum"></div></div></section>
+<section class="band cmp" id="so-sanh"><h2>So sánh giá</h2><p style="margin-top:8px">Chọn tối đa 4 sản phẩm để xem giá và thông số cạnh nhau.</p><div id="cmp"></div></section>
+<section class="band" id="tin-tuc"><h2>Tin tức và tư vấn</h2><div class="news">
+<article><h3>Chọn laptop văn phòng: ưu tiên gì trước?</h3><p>Với soạn thảo, bảng tính và họp trực tuyến, RAM 16 GB và ổ SSD 512 GB là mức dễ dùng lâu dài. Dung lượng RAM ảnh hưởng rõ khi mở nhiều tab trình duyệt cùng lúc.</p><p>Hay di chuyển thì chọn máy dưới 1,5 kg. Trước khi mua, hãy hỏi máy có nâng cấp được RAM không, vì nhiều mẫu mỏng nhẹ hàn sẵn RAM trên bo mạch.</p></article>
+<article><h3>Lắp wifi văn phòng: một bộ phát có đủ không?</h3><p>Tường bê tông và vách kính làm tín hiệu yếu đi nhiều. Văn phòng nhiều phòng nên dùng vài bộ phát nối dây về switch, thay vì một bộ phát thật mạnh.</p><p>Hãy đếm cả điện thoại, máy in và camera khi tính số thiết bị. Nên tách mạng cho khách khỏi mạng nội bộ.</p></article>
+<article><h3>Camera IP cần ổ cứng bao nhiêu?</h3><p>Một camera ghi liên tục ở 4 Mbps dùng khoảng 43 GB mỗi ngày. Bốn camera lưu 15 ngày cần khoảng 2,6 TB, nên chọn ổ 4 TB để có phần dự phòng.</p><p>Ghi theo chuyển động giúp giảm dung lượng. Nên dùng ổ cứng chuyên cho camera vì chúng được thiết kế để ghi liên tục.</p></article>
+</div><div class="posts" id="posts"></div></section></main>
+
+<footer class="band" id="lien-he"><h2>Hệ thống chi nhánh</h2><div class="br" id="br"></div><p class="note">Công ty Cổ phần Vũ Hoàng Telecom. Địa chỉ và số điện thoại theo vuhoangtelecom.vn.</p></footer>
+
+<dialog id="det" aria-labelledby="dn"><div class="top"><h2 id="dn" style="font-size:22px"></h2><button data-close>Đóng</button></div><div class="det"><div><div id="stage"></div><div class="row zoom"><button id="zo" aria-label="Thu nhỏ">−</button><output id="zv">100%</output><button id="zi" aria-label="Phóng to">+</button><button id="zr">Vừa khung</button></div><p class="note" style="margin-top:8px">Kéo để di chuyển ảnh, cuộn chuột hoặc chụm hai ngón để phóng to.</p></div><div id="info"></div></div></dialog>
+<dialog id="cart" aria-labelledby="ct"><div class="top"><h2 id="ct" style="font-size:22px">Giỏ hàng</h2><button data-close>Đóng</button></div><div id="lines"></div><form id="order"><label for="cn">Họ tên</label><input id="cn" required autocomplete="name"><label for="cp">Số điện thoại</label><input id="cp" type="tel" required autocomplete="tel" pattern="[0-9 +.]{9,16}"><button class="main">Đặt hàng</button><p class="note">Bản mẫu: đơn hàng chưa được gửi đi đâu.</p></form></dialog>
+
+<div class="pop" id="hot" hidden><div class="top"><b>Hotline bán hàng</b><button data-hide aria-label="Đóng hotline">✕</button></div><ul id="staff"></ul></div>
+<div class="pop" id="chat" hidden><div class="top"><b>Trợ lý tư vấn (bản mẫu)</b><button data-hide aria-label="Đóng tư vấn">✕</button></div><div id="log" aria-live="polite"></div><div class="row quick" id="quick"></div><form id="ask"><input id="msg" placeholder="Ví dụ: camera dưới 1 triệu" aria-label="Câu hỏi" autocomplete="off"><button class="main">Gửi</button></form></div>
+<div class="fab"><button id="bh" aria-label="Hotline nhân viên bán hàng" title="Hotline"><svg class="i" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></button><a class="z" href="https://zalo.me/4227899741012417751" target="_blank" rel="noopener" aria-label="Chat Zalo">Zalo</a><button id="bc" aria-label="Tư vấn online" title="Tư vấn online"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h16v12H10l-5 4v-4H4zM8 9h8M8 12h5"/></svg></button></div>
+<div id="toast" role="status"></div>
+<script src="data.js"></script>
+
+<script>
+{
+/* ===== THÔNG TIN CẦN THAY BẰNG THÔNG TIN THẬT ===== */
+const SHOP={name:'Vũ Hoàng Telecom',logo:'logo.svg',zalo:'4227899741012417751'};
+const HCM='(028) 35 166 166',HN='(024) 6256 1111',NGA='0913 803 803',NT='0915 810 810',G='https://maps.app.goo.gl/';
+const BRANCH=[
+{area:'Miền Bắc',city:'Hà Nội',who:'Chị Nga',tel:NGA,loc:[['Số 22 Ngõ 19 Kim Đồng, Phường Tương Mai',G+'9ezkikPPtxTorE1GA'],['Km17+, QL32, Thôn Cao Trung, Xã Hoài Đức',G+'aUKMMq5yQiDk2zzKA']]},
+{area:'Miền Trung',city:'Nha Trang',who:'Hiếu',tel:NT,loc:[['Số 02 Chung cư Ngô Gia Tự, Phường Nha Trang',G+'qm6k7QnhGySKEX7Y9']]},
+{area:'Miền Nam',city:'TP. Hồ Chí Minh',who:'Mr. Quân',tel:HCM,loc:[['Số 3A Trần Quý Cáp, Phường Bình Thạnh','https://goo.gl/maps/P677MSeUx1RjuuwH8'],['Số 354/70 Lý Thường Kiệt, Phường Diên Hồng',G+'XPB1agP6zAWeQD6Q7']]}];
+// Số di động của Mr. Quân đang chờ xác nhận, tạm dùng số văn phòng TP. Hồ Chí Minh
+const STAFF=[['Chị Nga, Hà Nội',NGA],['Hiếu, Nha Trang',NT],['Mr. Quân, TP. Hồ Chí Minh',HCM],['Văn phòng Hà Nội',HN],['Tổng đài, bảo hành','1900 9259'],['Chăm sóc khách hàng 24/7','0902 51 53 55']];
+const P=window.PRODUCTS||[],esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+P.forEach(p=>{p.n=esc(p.n);for(const k in p.s)p.s[k]=esc(p.s[k])});
+const TEL=t=>`tel:${t.replace(/[^0-9]/g,'')}`;
+
+const $=i=>document.getElementById(i),vnd=n=>Math.round(n).toLocaleString('vi-VN')+' ₫',by=id=>P.find(p=>p.id===id);
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+let cat='Tất cả',cmp=load('vh-cmp',['164522','163117','184997']).filter(by),cart=load('vh-cart',[]).filter(x=>by(x.id)),kit=load('vh-kit',{Camera:['181512',4],'Đầu ghi':['151825',1],'Wifi và router':['181737',1],'Bộ lưu điện':['184990',1]}),cur=null,tt;
+const cost=p=>p.v;
+const toast=t=>{$('toast').textContent=t;clearTimeout(tt);tt=setTimeout(()=>$('toast').textContent='',3500)};
+const bays=(x,y,w,n,h)=>Array.from({length:n},(_,i)=>`<rect x="${x}" y="${y+i*h}" width="${w}" height="${h-8}" rx="3" fill="#6b4f52"/><rect x="${x+8}" y="${y+i*h+(h-8)/2-3}" width="${w*.55}" height="6" fill="#2a1517"/><circle cx="${x+w-12}" cy="${y+i*h+(h-8)/2}" r="4" fill="#ffd23f"/><circle cx="${x+w-25}" cy="${y+i*h+(h-8)/2}" r="4" fill="#ff5a4e"/>`).join('');
+$('rack').innerHTML=bays(52,104,116,8,33);
+const ports=(x,y,n)=>Array.from({length:n},(_,i)=>`<path d="M${x+i*19} ${y}h14v13h-14z" fill="#120607"/><path d="M${x+i*19+4} ${y+10}h6v3h-6z" fill="#ffd23f"/>`).join('');
+const ART={
+lap:'<rect x="90" y="62" width="220" height="146" rx="9" fill="#2a1517"/><rect x="98" y="70" width="204" height="128" fill="url(#scr)"/><path d="M98 170c60-50 100 20 204-50v78H98z" fill="#ffd23f" opacity=".8"/><path d="M64 208h272l14 16a8 8 0 0 1-7 8H57a8 8 0 0 1-7-8z" fill="url(#met)"/><path d="M168 208h64l-5 7h-54z" fill="#9d8f90"/>',
+pc:'<path d="M130 50h112v186H130z" fill="url(#blk)"/><path d="M242 50l28 12v164l-28 10z" fill="#120607"/><path d="M144 66h84v8h-84zM144 82h84v8h-84z" fill="#6b4f52"/><circle cx="186" cy="168" r="38" fill="#120607"/><circle cx="186" cy="168" r="30" fill="none" stroke="#ff5a4e" stroke-width="5"/><path d="M186 142v52M160 168h52" stroke="#6b4f52" stroke-width="5"/><circle cx="186" cy="112" r="7" fill="#ffd23f"/>',
+mon:'<path d="M182 190h36v36h-36z" fill="#a89a9b"/><path d="M144 224h112v12H144z" fill="url(#met)"/><rect x="66" y="48" width="268" height="152" rx="8" fill="#1c0d0f"/><rect x="74" y="56" width="252" height="134" fill="url(#scr)"/><path d="M74 150c70-50 110 30 252-50v90H74z" fill="#fff" opacity=".85"/>',
+rou:'<path d="M108 178V76M168 178V62M232 178V62M292 178V76" stroke="#2a1517" stroke-width="10" stroke-linecap="round"/><rect x="78" y="168" width="244" height="58" rx="16" fill="url(#met)"/><path d="M94 214h212v6H94z" fill="#a89a9b"/><circle cx="112" cy="194" r="5" fill="#d0111b"/><circle cx="132" cy="194" r="5" fill="#d0111b"/><circle cx="152" cy="194" r="5" fill="#d0111b"/>',
+sw:'<path d="M62 118h276l22 26H40z" fill="#6b4f52"/><rect x="40" y="144" width="320" height="58" rx="3" fill="url(#blk)"/>'+ports(98,153,12)+ports(98,177,12)+'<circle cx="58" cy="164" r="4" fill="#ff5a4e"/><circle cx="58" cy="182" r="4" fill="#ffd23f"/>',
+cam:'<path d="M286 70h22v130h-22z" fill="#a89a9b"/><path d="M230 138l62 24v14l-72-24z" fill="#8d7e7f"/><path d="M96 84l170-14 12 62-164 34z" fill="url(#met)"/><path d="M80 78l196-18 4 14-196 20z" fill="#fff"/><ellipse cx="106" cy="126" rx="27" ry="41" fill="#1c0d0f"/><ellipse cx="102" cy="126" rx="15" ry="22" fill="url(#scr)"/><circle cx="98" cy="118" r="5" fill="#fff"/>',
+pri:'<path d="M132 46h136v66H132z" fill="#fff"/><path d="M146 62h90v5h-90zM146 76h108v5H146z" fill="#d9c8c9"/><rect x="82" y="102" width="236" height="106" rx="10" fill="url(#met)"/><path d="M82 146h236v20H82z" fill="#2a1517"/><path d="M122 156h156l14 66H108z" fill="#fff"/><path d="M136 184h100v5H136zM132 200h130v5H132z" fill="#d0111b"/><circle cx="296" cy="124" r="7" fill="#d0111b"/>',
+srv:'<path d="M66 112h268l26 28H40z" fill="#6b4f52"/><rect x="40" y="140" width="320" height="68" rx="3" fill="url(#blk)"/>'+[0,1,2,3].map(i=>bays(54+i*66,150,60,1,56)).join('')+'<circle cx="336" cy="164" r="7" fill="#ff5a4e"/><path d="M326 184h20v8h-20z" fill="#a89a9b"/>'};
+const pic=p=>p.img?`<img class="pic" src="${p.img}" alt="${p.n}" loading="lazy" draggable="false">`:`<svg class="pic" viewBox="0 0 400 290" role="img" aria-label="${p.n}"><ellipse cx="200" cy="240" rx="160" ry="13" fill="#8f0810" opacity=".22"/>${ART[p.k]}</svg>`;
+const KIT=['Camera','Đầu ghi','Wifi và router','Switch','Bộ lưu điện','Màn hình'],SRC='<p class="src">Hàng và giá tham khảo từ Tin Học Ngôi Sao</p>';
+function kitForm(){$('kit').innerHTML=KIT.map((c,i)=>`<div class="kr"><label for="k${i}"><b>${c}</b></label><select id="k${i}" data-kit="${c}"><option value="">Không chọn</option>${P.filter(p=>p.c===c).map(p=>`<option value="${p.id}"${kit[c]?.[0]===p.id?' selected':''}>${p.n} (${vnd(p.v)})</option>`).join('')}</select><input id="kq${i}" data-kit="${c}" type="number" min="1" max="99" value="${kit[c]?.[1]||1}" aria-label="Số lượng ${c}"></div>`).join('')}
+function kitSum(){const a=KIT.filter(c=>by(kit[c]?.[0])).map(c=>[by(kit[c][0]),kit[c][1]]);save('vh-kit',kit);
+ $('sum').innerHTML=a.length?`Tổng trọn bộ<b>${vnd(a.reduce((s,[p,q])=>s+p.v*q,0))}</b><ul>${a.map(([p,q])=>`<li>${q} × ${p.n}: ${vnd(p.v*q)}</li>`).join('')}</ul><button data-kitadd="1">Thêm cả bộ vào giỏ</button><p style="font-size:14px;margin-top:12px">Chưa gồm công lắp đặt, dây và phụ kiện. Nhân viên cần kiểm tra tương thích trước khi giao.</p>`:'Chưa chọn thiết bị nào.'}
+
+function list(){
+ const q=norm($('q').value).split(/\s+/).filter(Boolean),m=+$('max').value,s=+$('sort').value;
+ let a=P.filter(p=>(cat==='Tất cả'||p.c===cat)&&(!m||cost(p)<m)&&q.every(w=>norm(p.n+' '+p.c+' '+Object.values(p.s).join(' ')).includes(w)));
+ if(s)a.sort((x,y)=>s*(cost(x)-cost(y)));
+ $('cats').innerHTML=['Tất cả',...new Set(P.map(p=>p.c))].map(c=>`<button data-cat="${c}" aria-pressed="${c===cat}">${c}</button>`).join('');
+ $('grid').innerHTML=a.map(p=>`<article class="p"><button class="im${p.img?' w':''}" data-open="${p.id}" aria-label="Phóng to ảnh ${p.n}">${pic(p)}<svg class="i" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></button><div><h3>${p.n}</h3><p class="note">${Object.values(p.s).slice(0,3).join(', ')}</p>${p.src?SRC:''}<div>${p.o?`<del>${vnd(p.o)}</del><br>`:''}<span class="price">${vnd(cost(p))}</span></div><div class="two"><button class="line${cmp.includes(p.id)?' on':''}" data-cmp="${p.id}" aria-pressed="${cmp.includes(p.id)}">${cmp.includes(p.id)?'Đang so sánh':'So sánh'}</button><button class="main" data-add="${p.id}">Thêm vào giỏ</button></div></div></article>`).join('')||'<p>Không có sản phẩm phù hợp. Thử từ khóa khác hoặc bỏ bớt bộ lọc.</p>';
+}
+function compare(){
+ $('nc').textContent=cmp.length;const a=cmp.map(by);
+ if(!a.length){$('cmp').innerHTML='<p style="margin-top:20px">Chưa chọn sản phẩm nào. Bấm “So sánh” ở sản phẩm anh/chị quan tâm.</p>';return}
+ const v=a.map(p=>cost(p)),lo=Math.min(...v),hi=Math.max(...v),keys=[...new Set(a.flatMap(p=>Object.keys(p.s)))],row=(l,f)=>`<tr><th class="name" scope="row">${l}</th>${a.map(f).join('')}</tr>`;
+ const sl=document.querySelector('#cmp .scroll')?.scrollLeft||0;
+ $('cmp').innerHTML=`<div class="scroll"><table>${row('Sản phẩm',p=>`<td>${pic(p)}<b>${p.n}</b></td>`)}${row('Giá',(p,i)=>`<td><span class="price">${vnd(v[i])}</span><div class="bar" style="width:${v[i]/hi*100}%"></div><p style="margin-top:8px;font-size:15px">${a.length<2?'':v[i]===lo?'<span class="best">Giá thấp nhất</span>':'Cao hơn '+vnd(v[i]-lo)}</p></td>`)}${keys.map(k=>row(k,p=>`<td>${p.s[k]||'Chưa có thông tin'}</td>`)).join('')}${row('Chọn',p=>`<td><div class="row"><button class="main" data-add="${p.id}">Thêm vào giỏ</button><button class="line" data-cmp="${p.id}">Bỏ</button></div></td>`)}</table></div>`;
+ document.querySelector('#cmp .scroll').scrollLeft=sl;
+}
+function basket(){
+ $('nq').textContent=cart.reduce((s,x)=>s+x.q,0);$('order').hidden=!cart.length;$('order').style.display=cart.length?'':'none';
+ $('lines').innerHTML=cart.map((x,i)=>{const p=by(x.id);return`<div class="li"><div><b>${p.n}</b></div><b>${vnd(cost(p)*x.q)}</b><div class="row"><button data-q="${i},-1" aria-label="Bớt một">−</button>${x.q}<button data-q="${i},1" aria-label="Thêm một">+</button></div></div>`}).join('')+(cart.length?`<div class="top" style="padding:14px 0 0"><b>Tổng cộng</b><span class="price">${vnd(cart.reduce((s,x)=>s+cost(by(x.id))*x.q,0))}</span></div>`:'<p>Giỏ hàng đang trống.</p>');
+}
+function info(){const p=by(cur);$('info').innerHTML=`<span class="price">${vnd(cost(p))}</span>${p.o?` <del>${vnd(p.o)}</del>`:''}${p.src?SRC:''}<dl>${Object.entries(p.s).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>${p.d.length?`<ul style="padding-left:18px;margin:0 0 14px;font-size:15px">${p.d.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}<div class="row"><button class="main" data-add="${p.id}">Thêm vào giỏ</button><button class="line${cmp.includes(p.id)?' on':''}" data-cmp="${p.id}">${cmp.includes(p.id)?'Đang so sánh':'So sánh'}</button></div><p style="margin-top:16px;font-weight:600">Gọi nhân viên tư vấn</p>${STAFF.slice(0,3).map(([n,t])=>`<p>${n}: <a href="${TEL(t)}">${t}</a></p>`).join('')}`}
+const draw=()=>{save('vh-cmp',cmp);save('vh-cart',cart);list();compare();basket();if(cur&&$('det').open)info()};
+
+/* Phóng to, thu nhỏ ảnh */
+let z=1,x=0,y=0;const pts=new Map(),st=$('stage');
+const zoom=n=>{const o=z;z=Math.min(5,Math.max(1,n));x*=z/o;y*=z/o;place()};
+const place=()=>{const mx=st.clientWidth*(z-1)/2,my=st.clientHeight*(z-1)/2;x=Math.max(-mx,Math.min(mx,x));y=Math.max(-my,Math.min(my,y));if(st.firstElementChild)st.firstElementChild.style.transform=`translate(${x}px,${y}px) scale(${z})`;$('zv').textContent=Math.round(z*100)+'%'};
+const open=id=>{cur=id;const p=by(id);$('dn').textContent=p.n;st.innerHTML=pic(p);st.className=p.img?'w':'';if(!$('det').open)$('det').showModal();info();z=1;x=y=0;place()};
+$('zi').onclick=()=>zoom(z+.5);$('zo').onclick=()=>zoom(z-.5);$('zr').onclick=()=>zoom(1);
+st.addEventListener('wheel',e=>{e.preventDefault();zoom(z*(e.deltaY<0?1.15:.87))},{passive:false});
+st.ondblclick=()=>zoom(z>1?1:2.5);
+st.onpointerdown=e=>{st.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY])};
+const gap=()=>{const[a,b]=[...pts.values()];return Math.hypot(a[0]-b[0],a[1]-b[1])};
+st.onpointermove=e=>{const o=pts.get(e.pointerId);if(!o)return;const g=pts.size===2?gap():0;pts.set(e.pointerId,[e.clientX,e.clientY]);if(g)zoom(z*gap()/g);else{x+=e.clientX-o[0];y+=e.clientY-o[1];place()}};
+st.onpointerup=st.onpointercancel=e=>pts.delete(e.pointerId);
+
+/* Khung tư vấn: câu trả lời mẫu theo quy tắc. Khi có máy chủ, thay reply() bằng lệnh gọi API. */
+const say=(t,me,items=[])=>{const p=document.createElement('p');p.textContent=t;if(me)p.className='me';$('log').append(p);for(const i of items){const b=document.createElement('button');b.dataset.open=i.id;b.textContent=i.n+': '+vnd(cost(i));$('log').append(b)}$('log').scrollTop=1e6};
+const KW={'Laptop':/laptop|xach tay/,'Máy bộ':/may bo|\bpc\b|may tinh ban|de ban/,'Màn hình':/man hinh/,'Wifi và router':/wifi|router|bo phat/,'Switch':/switch/,'Camera':/camera/,'Đầu ghi':/dau ghi/,'Máy in':/may in/,'Bộ lưu điện':/luu dien|\bups\b/,'Khóa cửa':/khoa/,'Máy chấm công':/cham cong/};
+function reply(t){
+ const s=norm(t),m=s.match(/(\d+(?:[.,]\d+)?)\s*(tr|cu\b)/),b=m?parseFloat(m[1].replace(',','.'))*1e6:0,c=Object.keys(KW).filter(k=>KW[k].test(k==='Wifi và router'?s.replace(/camera wifi/g,''):s));
+ if(/nhan vien|hotline|goi|dia chi|chi nhanh|lien he|zalo/.test(s))return[STAFF.map(x=>x.join(': ')).join('\n')];
+ if(/bao hanh/.test(s)&&!c.length)return['Thời hạn bảo hành tùy sản phẩm. Anh/chị gọi 1900 9259 để tra cứu bảo hành nhé.'];
+ if(/giao hang|van chuyen|doi tra|tra gop/.test(s))return['Phần này em chưa có thông tin chính thức. Anh/chị gọi hotline để nhân viên trả lời chính xác nhé.'];
+ if(c.length||b){const a=P.filter(p=>(!c.length||c.includes(p.c))&&(!b||cost(p)<=b)).sort((p,q)=>b?cost(q)-cost(p):cost(p)-cost(q)).slice(0,3);return a.length?['Em gợi ý các sản phẩm này, bấm để xem chi tiết:',a]:['Chưa có sản phẩm trong mức giá đó. Anh/chị tăng ngân sách hoặc gọi hotline để được báo giá nhé.']}
+ return['Anh/chị cần loại thiết bị nào và ngân sách khoảng bao nhiêu? Ví dụ: “camera dưới 1 triệu”.'];
+}
+const ask=t=>{say(t,1);const[r,a]=reply(t);say(r,0,a)};
+say('Chào anh/chị! Em giúp chọn thiết bị theo nhu cầu và ngân sách.');
+$('quick').innerHTML=['Camera dưới 1 triệu','Wifi dưới 2 triệu','Gặp nhân viên'].map(t=>`<button data-ask="${t}">${t}</button>`).join('');
+$('ask').onsubmit=e=>{e.preventDefault();const t=$('msg').value.trim();if(t){ask(t);$('msg').value=''}};
+
+$('brand').textContent=SHOP.name;if(SHOP.logo){const g=new Image();g.src=SHOP.logo;g.alt=SHOP.name;g.style.cssText='height:40px;display:block';$('brand').replaceChildren(g)}
+$('br').innerHTML=BRANCH.map(b=>`<div><p>${b.area}</p><h3>${b.city}</h3><p style="margin-bottom:0">Liên hệ: ${b.who}</p><a class="tel" href="${TEL(b.tel)}">${b.tel}</a>${b.loc.map(([a,m])=>`<div class="loc"><p>${a}</p>${m?`<a href="${m}" target="_blank" rel="noopener">Xem Google Maps</a>`:''}</div>`).join('')}<div class="row"><a href="https://zalo.me/${SHOP.zalo}" target="_blank" rel="noopener">Chat Zalo</a></div></div>`).join('');
+$('staff').innerHTML=STAFF.map(([n,t])=>`<li>${n}<a href="${TEL(t)}">${t}</a></li>`).join('');
+$('posts').innerHTML=(window.POSTS||[]).map(p=>`<a href="${esc(p.u)}" target="_blank" rel="noopener">${esc(p.t)}<span class="note">Vũ Hoàng Telecom, ${esc(p.d)}</span></a>`).join('');
+const pop=(i,o)=>{const s=$(i).hidden;$(o).hidden=true;$(i).hidden=!s};
+$('bh').onclick=()=>pop('hot','chat');$('bc').onclick=()=>pop('chat','hot');$('openCart').onclick=()=>$('cart').showModal();
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.cat){cat=d.cat;list()}
+ if(d.open)open(d.open);
+ if(d.ask)ask(d.ask);
+ if('close'in d)b.closest('dialog').close();
+ if('hide'in d)b.closest('.pop').hidden=true;
+ if(d.cmp){if(cmp.includes(d.cmp))cmp=cmp.filter(i=>i!==d.cmp);else if(cmp.length>3)return toast('Chỉ so sánh tối đa 4 sản phẩm. Hãy bỏ bớt một sản phẩm.');else cmp.push(d.cmp);draw()}
+ const put=(id,q)=>{const f=cart.find(i=>i.id===id);f?f.q+=q:cart.push({id,q})};
+ if(d.add){put(d.add,1);draw();toast('Đã thêm vào giỏ hàng.');if($('det').open)$('det').close()}
+ if(d.kitadd){KIT.forEach(c=>by(kit[c]?.[0])&&put(...kit[c]));draw();toast('Đã thêm cả bộ vào giỏ hàng.')}
+ if(d.q){const[i,n]=d.q.split(',').map(Number);cart[i].q+=n;cart=cart.filter(i=>i.q>0);draw()}});
+$('kit').addEventListener('input',e=>{const c=e.target.dataset.kit;if(!c)return;const i=KIT.indexOf(c);kit[c]=[$('k'+i).value,Math.min(99,Math.max(1,parseInt($('kq'+i).value)||1))];kitSum()});
+$('q').oninput=$('max').onchange=$('sort').onchange=list;
+$('order').onsubmit=e=>{e.preventDefault();$('cart').close();toast('Bản mẫu: thông tin hợp lệ, nhưng đơn chưa được gửi. Giỏ hàng vẫn giữ nguyên.')};
+const F=['q','max','sort','cn','cp','msg'],hot=window.claude?.hot;
+hot?.snapshot?.(()=>({f:F.map(i=>$(i).value),cat}));
+const start=d=>{d?.f?.forEach((v,i)=>$(F[i]).value=v);if(d?.cat)cat=d.cat;draw()};
+kitForm();kitSum();draw();hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script></body></html>
