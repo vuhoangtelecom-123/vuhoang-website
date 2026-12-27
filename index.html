@@ -107,13 +107,13 @@ dialog{border:0;border-radius:14px;background:var(--bg);color:var(--ink);padding
 {
 /* ===== THÔNG TIN CẦN THAY BẰNG THÔNG TIN THẬT ===== */
 const SHOP={name:'Vũ Hoàng Telecom',logo:'logo.svg',zalo:'4227899741012417751'};
-const HCM='(028) 35 166 166',HN='(024) 6256 1111',NGA='0913 803 803',NT='0915 810 810',G='https://maps.app.goo.gl/';
+const HCM='(028) 35 166 166',HN='(024) 6256 1111',NGA='0913 803 803',QUAN='0903 682 222',NT='0915 810 810',G='https://maps.app.goo.gl/';
 const BRANCH=[
 {area:'Miền Bắc',city:'Hà Nội',who:'Chị Nga',tel:NGA,loc:[['Số 22 Ngõ 19 Kim Đồng, Phường Tương Mai',G+'9ezkikPPtxTorE1GA'],['Km17+, QL32, Thôn Cao Trung, Xã Hoài Đức',G+'aUKMMq5yQiDk2zzKA']]},
 {area:'Miền Trung',city:'Nha Trang',who:'Hiếu',tel:NT,loc:[['Số 02 Chung cư Ngô Gia Tự, Phường Nha Trang',G+'qm6k7QnhGySKEX7Y9']]},
-{area:'Miền Nam',city:'TP. Hồ Chí Minh',who:'Mr. Quân',tel:HCM,loc:[['Số 3A Trần Quý Cáp, Phường Bình Thạnh','https://goo.gl/maps/P677MSeUx1RjuuwH8'],['Số 354/70 Lý Thường Kiệt, Phường Diên Hồng',G+'XPB1agP6zAWeQD6Q7']]}];
-// Số di động của Mr. Quân đang chờ xác nhận, tạm dùng số văn phòng TP. Hồ Chí Minh
-const STAFF=[['Chị Nga, Hà Nội',NGA],['Hiếu, Nha Trang',NT],['Mr. Quân, TP. Hồ Chí Minh',HCM],['Văn phòng Hà Nội',HN],['Tổng đài, bảo hành','1900 9259'],['Chăm sóc khách hàng 24/7','0902 51 53 55']];
+{area:'Miền Nam',city:'TP. Hồ Chí Minh',who:'Mr. Quân',tel:QUAN,loc:[['Số 3A Trần Quý Cáp, Phường Bình Thạnh','https://goo.gl/maps/P677MSeUx1RjuuwH8'],['Số 354/70 Lý Thường Kiệt, Phường Diên Hồng',G+'XPB1agP6zAWeQD6Q7']]}];
+// Hotline nhân viên bán hàng: [tên, số]
+const STAFF=[['Chị Nga, Hà Nội',NGA],['Hiếu, Nha Trang',NT],['Mr. Quân, TP. Hồ Chí Minh',QUAN],['Văn phòng TP. Hồ Chí Minh',HCM],['Văn phòng Hà Nội',HN],['Tổng đài, bảo hành','1900 9259'],['Chăm sóc khách hàng 24/7','0902 51 53 55']];
 const P=window.PRODUCTS||[],esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 P.forEach(p=>{p.n=esc(p.n);for(const k in p.s)p.s[k]=esc(p.s[k])});
 const TEL=t=>`tel:${t.replace(/[^0-9]/g,'')}`;
