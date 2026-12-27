@@ -1,7 +1,7 @@
 # Website bán hàng Vũ Hoàng Telecom
 
 - Chủ dự án: Vũ Mạnh Quân, Tổng giám đốc Vũ Hoàng Telecom. Trao đổi bằng tiếng Việt.
-- Trang hiện tại của công ty: vuhoangtelecom.vn (được dùng nội dung, ảnh). Ảnh sản phẩm khác chỉ lấy từ trang chính thức của hãng, tuyệt đối không lấy trang trôi nổi. Không ghi tên hay link trang bán hàng khác trên website và trong kho này. t0, t4 (ASUS), t5 (H3C), t6 (Canon) đã có ảnh chính hãng; t1 (Lenovo), t2 (HP), t3 (Acer), t7 (Epson) đang dùng hình minh họa, chờ ảnh từ hãng.
+- Trang hiện tại của công ty: vuhoangtelecom.vn (được dùng nội dung, ảnh). Ảnh sản phẩm khác chỉ lấy từ trang chính thức của hãng, tuyệt đối không lấy trang trôi nổi. Không ghi tên hay link trang bán hàng khác trên website và trong kho này. t0, t4 (ASUS), t5 (H3C), t6 (Canon), t1 (Lenovo), t7 (Epson) đã có ảnh chính hãng; t2 (HP), t3 (Acer) đang dùng hình minh họa, chờ ảnh từ hãng.
 - Yêu cầu: tông đỏ chủ đạo, so sánh giá dễ, phóng to/thu nhỏ ảnh, icon hotline nhân viên, Zalo, địa chỉ 3 miền kèm Google Maps, trợ lý AI tư vấn khách. Bài tin tức viết mới, không chép.
 - Chi nhánh: Hà Nội (chị Nga, 0913 803 803), Nha Trang (Hiếu, 0915 810 810, thay cho Đà Nẵng), TP. Hồ Chí Minh (Mr. Quân, 0903 682 222).
 
